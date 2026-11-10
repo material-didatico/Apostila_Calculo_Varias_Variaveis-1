@@ -1,0 +1,351 @@
+%------------------------------------------------------------------------------%
+\documentclass[a4paper,12pt,fleqn]{article}
+
+\usepackage{calculo_varias_variaveis-1}
+
+\ShowAnswers
+
+%------------------------------------------------------------------------------%
+\begin{document}
+
+\makeHeader{CFVVI}{Exame Especial -- Turma 8}{15/07/2026}
+
+\bigskip
+\textbf{Atenção}: a aplicação das regras do produto ou do quociente em casos
+nos quais um dos termos é constante \textbf{será considerada incorreta},
+por evidenciar compreensão inadequada das regras de derivação.
+
+% 01
+%------------------------------------------------------------------------------%
+\exercise{30}
+Considerando a função
+\(
+  f(x, y) = \ln(\pi - x - y)
+\)
+\begin{enumerate}[label=(\alph*),nosep]
+  \item \ [10] Determine o domínio de $f$ e represente-o graficamente
+  \item \ [05] Encontre a imagem de $f$
+  \item \ [15] Caracterize todas as curvas de nível de $f$ e esboce três delas
+\end{enumerate}
+\begin{questiononly}
+  \begin{multicols}{2}
+    Domínio
+    \vspace{-0.8\baselineskip}
+    \begin{center}
+      \includegraphics{axis_xy}
+    \end{center}
+    Curvas de nível
+    \vspace{-0.8\baselineskip}
+    \begin{center}
+      \includegraphics{axis_xy}
+    \end{center}
+  \end{multicols}
+\end{questiononly}
+
+\begin{answer}
+  \begin{multicols}{2}
+    Domínio
+    \vspace{-0.8\baselineskip}
+    \begin{center}
+      \includegraphics{P1_T4_dominio}
+    \end{center}
+    Curvas de nível
+    \vspace{-0.8\baselineskip}
+    \begin{center}
+      \includegraphics{P1_T4_curvas_nivel}
+    \end{center}
+  \end{multicols}
+
+  \begin{enumerate}[label=(\alph*)]
+    \item   O domínio de $f$ é o conjunto de pontos \((x, y)\) tais que
+    \[
+      \pi - x - y > 0
+    \]
+    \[
+      y < \pi - x
+    \]
+    Portanto
+    \[
+      D_f = \{(x, y) \in \R^2 \st y < \pi - x\}
+    \]
+
+    \item A imagem de $f$ é o conjunto de valores que $f$ pode assumir.
+    Como \( y < \pi - x \) assume valores no intervalo \((0, \infty)\)
+    a imagem de $f$ é
+    \(
+      \text{Im}(f) = (-\infty, \infty)
+    \)
+
+    \item As curvas de nível são dadas por
+    \[
+      \ln(\pi - x - y) = c \qquad \text{ para } c \in \R
+    \]
+    \[
+       \pi - x - y = e^c
+    \]
+    \[
+      y = \pi -e^c - x
+    \]
+    isto é, retas com coeficiente angular $-1$ e intercepto $b = \pi - e^c$
+    \begin{align*}
+      b & = -2 & c & = \ln(\pi-(-2)) = \ln(\pi+2) & y & = -2 -x \\
+      b & =  0 & c & = \ln(\pi)                   & y & = - x   \\
+      b & =  2 & c & = \ln(\pi-2)                 & y & = 2 - x
+    \end{align*}
+  \end{enumerate}
+\end{answer}
+
+% 02
+%------------------------------------------------------------------------------%
+\exercise{30}
+Determine
+forma polar,
+módulo,
+argumento,
+parte real e imaginária
+de \(z^7\) para
+\[
+  z = \frac{(3-i)(2+i)}{1-2i}
+\]
+\textit{%
+  Use a aproximação \(\tan\left(\sfrac{5}{4}\right) = 3\).
+  Não é necessário exibir a representação decimal dos valores,
+  mas é necessário apresentar a expressão mais simples
+}
+
+
+\begin{answer}
+\begin{multicols}{2}
+\raggedcolumns
+\begin{align*}
+  z
+  & = \frac{(3-i)(2+i)}{1-2i}               \\[2mm]
+  & = \frac{6+3i-2i-i^2}{1-2i}              \\[2mm]
+  & = \frac{6+3i-2i+1}{1-2i}                \\[2mm]
+  & = \frac{7+i}{1-2i}                      \\[2mm]
+  & = \frac{7+i}{1-2i} \, \frac{1+2i}{1+2i} \\[2mm]
+  & = \frac{(7+i)(1+2i)}{1^2 + 2^2}         \\[2mm]
+  & = \frac{7+14i+i+2i^2}{5}                \\[2mm]
+  & = \frac{7+14i+i-2}{5}                   \\[2mm]
+  & = \frac{5+15i}{5}                       \\[2mm]
+  & = 1 + 3i
+\end{align*}
+Módulo de $z$
+\[
+  \rho
+  = \abs{z}
+  = \sqrt{1^2 + 3^2}
+  = \sqrt{10}
+\]
+Módulo de $z$
+\begin{align*}
+  \phi
+  & = \arctan\left(\frac{\Im(z)}{\Re(z)}\right) \\[2mm]
+  & = \arctan\left(\frac{3}{1}\right)           \\[2mm]
+  & = \arctan\left(3\right)                     \\[2mm]
+  & = \frac{5}{4}
+\end{align*}
+A representação polar de $z$ é
+\begin{align*}
+  z
+  & = \rho\left( \cos(\phi) + i \sin(\phi) \right) \\[2mm]
+  & = \sqrt{10}\left(
+      \cos\left(\frac{5}{4}\right)
+      + i \sin\left(\frac{5}{4}\right)
+      \right)
+\end{align*}
+Pela primeira fórmula de De Moivre,\\
+o módulo de $z^7$ é
+\[
+  \abs{z^7}
+  = \abs{z}^7
+  = \left(\sqrt{10}\right)^7
+  = 10^{\sfrac{7}{2}}
+\]
+o argumento é
+\[
+  \arg\left(z^7\right)
+  = 7 \arg(z)
+  = 7 \phi
+  = 7 \frac{5}{4}
+  = \frac{35}{4}
+\]
+Forma polar de $z^7$
+\begin{align*}
+  z^7
+  & = \rho^7 \Big(\cos(7\phi) + i \sin(7\phi)\Big) \\[2mm]
+  & = 10^{\sfrac{7}{2}}\left(\cos\left(\frac{35}{4}\right) + i \sin\left(\frac{35}{4}\right)\right)
+\end{align*}
+Partes real e imaginárias de $z^7$
+\begin{align*}
+  \Re\left(z^7\right) & = 10^{\sfrac{7}{2}}\cos\left(\frac{35}{4}\right)   \\[2mm]
+  \Im\left(z^7\right) & = 10^{\sfrac{7}{2}}\sin\left(\frac{35}{4}\right)
+\end{align*}
+\end{multicols}
+\end{answer}
+
+% 03
+%------------------------------------------------------------------------------%
+\exercise{40}
+Determine o valor mínimo de
+\(
+  4x^2 + 2y^2
+\)
+sujeito à restrição
+\(
+  4xy \leq \sqrt{2}
+\)
+
+\begin{answer}
+\begin{multicols}{2}
+\raggedcolumns
+\textbf{Candidatos no interior}
+
+Função objetivo:
+\(
+  f(x, y) = 4x^2 + 2y^2
+\)
+
+Calculando o gradiente
+\[
+  \nabla f = \vetor{8x}{4y}
+\]
+Pontos críticos \(\nabla f = 0\)
+\[
+  \begin{cases}
+    8x = 0 \\
+    4y = 0
+  \end{cases}
+\]
+Ponto crítico \(P_0 = (0, 0)\)
+
+Restrição:
+\[
+  g(x, y) = 4xy
+\]
+no ponto
+\[
+  g(0, 0) = 0 < \sqrt{2}
+\]
+O ponto crítico está no interior da região
+
+\textbf{Candidatos na fronteira}
+
+Pelo método dos multiplicadores de Lagrange,\\
+devemos resolver o sistema
+\[
+  \begin{cases}
+    \nabla f = \lambda \nabla g \\
+    g(x, y) = \sqrt{2}
+  \end{cases}
+\]
+Gradiente da restrição:
+\[
+  \nabla g = \vetor{4y}{4x}
+\]
+Temos
+\[
+\begin{cases}
+  8x = \lambda 4y \\
+  4y = \lambda 4x \\
+  4xy = \sqrt{2}
+\end{cases}
+\]
+Rearranjando
+\[
+\begin{cases}
+  x = \dfrac{\lambda y}{2} \\[2mm]
+  y = \lambda x \\[2mm]
+  4xy = \sqrt{2}
+\end{cases}
+\]
+Da terceira equação sabemos que $x\neq 0$ e  $y\neq 0$
+
+Substituindo a primeira equação
+\[
+  x = \frac{\lambda y}{2}
+\]
+na segunda
+\begin{align*}
+  y & = \lambda x                   \\[2mm]
+  y & = \lambda \frac{\lambda y}{2} \\[2mm]
+  1 & = \frac{\lambda^2}{2}         \\[2mm]
+  2 & = \lambda^2
+\end{align*}
+Portanto
+\(\lambda=\sqrt{2}\) ou \(\lambda=-\sqrt{2}\)
+
+\textbf{Caso 1}: \(\lambda=\sqrt{2}\)
+\[
+  x
+  = \frac{\lambda y}{2}
+  = \frac{\sqrt{2}y}{2}
+\]
+Usando a terceira equação
+\begin{align*}
+  4xy                   & = \sqrt{2}                  \\[2mm]
+  4y\frac{\sqrt{2}y}{2} & = \sqrt{2}                  \\[2mm]
+  2y^2                  & = 1                         \\[2mm]
+  y^2                   & = \frac{1}{2}
+\end{align*}
+portanto
+\(
+  y = \frac{-1}{\sqrt{2}}
+\) ou
+\(
+  y = \frac{1}{\sqrt{2}}
+\)
+
+Obtemos os pontos:
+\[
+  P_1 = \left(\frac{1}{2}, \frac{1}{\sqrt{2}}\right)
+  \quad\text{e}\quad
+  P_2 = \left(\frac{-1}{2}, \frac{-1}{\sqrt{2}}\right)
+\]
+
+\textbf{Caso 2}: \(\lambda=-\sqrt{2}\)
+\[
+  x
+  = \frac{\lambda y}{2}
+  = \frac{-\sqrt{2}y}{2}
+  = \frac{-y}{\sqrt{2}}
+\]
+Usando a terceira equação
+\begin{align*}
+  4xy                   & = \sqrt{2}                  \\[2mm]
+  4y\frac{-y}{\sqrt{2}} & = \sqrt{2}                  \\[2mm]
+  y^2                   & = \frac{-2}{4}
+\end{align*}
+Não existem soluções reais para este caso
+
+\textbf{Comparando os valores}
+A região não é fechada limitada, então não temos como saber se existe um mínimo
+global por esse argumento. Porém, confinando na sugestão do enunciado
+vamos avaliar a função nos pontos e verificar o menor valor.
+\begin{align*}
+  f(0, 0)
+  & = \left(4x^2 + 2y^2\right)\evalat{(0, 0)}{} \\[2mm]
+  & = 0 - 0
+    = 0
+\end{align*}
+\begin{align*}
+  f\left(\frac{1}{2}, \frac{1}{\sqrt{2}}\right)
+  & = \left(4x^2 + 2y^2\right)\evalat{\left(\frac{1}{2}, \frac{1}{\sqrt{2}}\right)}{} \\[2mm]
+  & = 4\left(\frac{1}{2}\right)^2 + 2\left(\frac{1}{\sqrt{2}}\right)^2\\[2mm]
+  & = \frac{4}{4} + \frac{2}{2}
+    = 2
+\end{align*}
+\begin{align*}
+  f\left(\frac{-1}{2}, \frac{-1}{\sqrt{2}}\right)
+  & = \left(4x^2 + 2y^2\right)\evalat{\left(\sfrac{-1}{2}, \sfrac{-1}{\sqrt{2}}\right)}{} \\[2mm]
+  & = 4\left(\frac{-1}{2}\right)^2 + 2\left(\frac{-1}{\sqrt{2}}\right)^2\\[2mm]
+  & = \frac{4}{4} + \frac{2}{2}
+    = 2
+\end{align*}
+O valor mínimo é 0 e acontece no ponto \((0, 0)\)
+\end{multicols}
+\end{answer}
+
+%------------------------------------------------------------------------------%
+\end{document}
+%------------------------------------------------------------------------------%

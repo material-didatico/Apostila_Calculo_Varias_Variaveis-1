@@ -1,0 +1,299 @@
+%------------------------------------------------------------------------------%
+\documentclass[a4paper,12pt,fleqn]{article}
+
+\usepackage{calculo_varias_variaveis-1}
+
+\ShowAnswers
+
+%------------------------------------------------------------------------------%
+\begin{document}
+
+\makeHeader{CFVVI}{Exame Especial -- Turma 3}{15/07/2026}
+
+\bigskip
+\textbf{Atenção}: a aplicação das regras do produto ou do quociente em casos
+nos quais um dos termos é constante \textbf{será considerada incorreta},
+por evidenciar compreensão inadequada das regras de derivação.
+
+% 01
+%------------------------------------------------------------------------------%
+\exercise{30}
+Calcule o limite ou mostre que ele não existe
+\(
+  \lim_{(x,y) \to (0,0)} \frac{\sqrt{x^2 + y^2 + 1} - 1}{x^2 + y^2}
+\)
+
+\begin{answer}
+Multiplicando pelo conjugado
+  \begin{align*}
+    f(x)
+    & = \frac{\sqrt{x^2 + y^2 + 1} - 1}{x^2 + y^2} \\
+    & = \frac{\sqrt{x^2 + y^2 + 1} - 1}{x^2 + y^2}
+        \times
+        \frac{\sqrt{x^2 + y^2 + 1} + 1}{\sqrt{x^2 + y^2 + 1} + 1} \\
+    & = \frac{x^2 + y^2}{(x^2 + y^2)(\sqrt{x^2 + y^2 + 1} + 1)} \\
+    & = \frac{1}{\sqrt{x^2 + y^2 + 1} + 1}
+  \end{align*}
+  Calculando o limite
+  \begin{align*}
+    L
+    & = \lim_{(x,y) \to (0,0)} \frac{\sqrt{x^2 + y^2 + 1} - 1}{x^2 + y^2} \\
+    & = \lim_{(x,y) \to (0,0)} \frac{1}{\sqrt{x^2 + y^2 + 1} + 1}  \\
+    & = \frac{1}{\sqrt{0^2 + 0^2 + 1} + 1}   \\
+    & = \frac{1}{2}
+  \end{align*}
+\end{answer}
+
+% 02
+%------------------------------------------------------------------------------%
+\exercise{30}
+Determine
+forma canônica,
+forma polar,
+módulo,
+argumento,
+parte real e imaginária
+de
+\(
+  u = z^7-1
+\)
+sendo que
+\(
+  z = \frac{(2+i)(1-i)}{1+i}
+\)
+
+\begin{answer}
+\begin{multicols}{2}
+\raggedcolumns
+Simplificando $z$
+\begin{align*}
+  z & = \frac{(2+i)(1-i)}{1+i}             \\[2mm]
+    & = \frac{2-2i+i-i^2}{1+i}             \\[2mm]
+    & = \frac{2-2i+i-1}{1+i}               \\[2mm]
+    & = \frac{1-i}{1+i}                    \\[2mm]
+    & = \frac{1-i}{1+i} \, \frac{1-i}{1-i} \\[2mm]
+    & = \frac{1-i-i+i^2}{1^2 + 1^2}        \\[2mm]
+    & = \frac{1-i-i-1}{1^2 + 1^2}          \\[2mm]
+    & = \frac{-2i}{2}                      \\[2mm]
+    & = -i
+\end{align*}
+Como \(z=-i\) a forma canônica de $u$ é
+\begin{align*}
+  u & = z^7 -1             \\
+    & = (-i)^7 -1          \\
+    & = (-1)^7\,i^7 - 1    \\
+    & = (-1)\,i^4\,i^3 - 1 \\
+    & = (-1)\,-i -1        \\
+    & = -1 + i
+\end{align*}
+o módulo de $u$ é
+\[
+  \abs{u}
+  = \abs{-1+i}
+  = \sqrt{(-1)^2 + 1^2}
+  = \sqrt{2}
+\]
+as partes real e imaginárias de $u$ são
+\begin{align*}
+  \Re\left(u\right) & = -1 \\
+  \Im\left(u\right) & =  1
+\end{align*}
+o argumento é
+\[
+  \varphi
+  = \arg\left(u\right)
+  = \arctan\left(\frac{\Re(u)}{\Im(u)}\right)
+  = \arctan(1)
+\]
+Então $\varphi$ pode ser \(\frac{\pi}{4}\) ou \(\frac{5\pi}{4}\).
+Como $u$ está no terceiro quadrante \(\varphi = \frac{5\pi}{4}\)
+
+Forma polar de $u$
+\begin{align*}
+  u
+  & = \abs{u} \Big(\cos(\arg(u)) + i \sin(\arg(u))\Big) \\[2mm]
+  & = \sqrt{2}\left(\cos\left(\frac{5\pi}{4}\right) + i \sin\left(\frac{5\pi}{4}\right)\right)
+\end{align*}
+\end{multicols}
+\end{answer}
+
+% 03
+%------------------------------------------------------------------------------%
+\exercise{40}
+Determine os valores máximo e mínimo de
+\(
+  2x^2 - y^2,
+\)
+sujeito à restrição
+\(
+  5x^2 + 4y^2 \leq 25
+\)
+
+\begin{answer}
+\begin{multicols}{2}
+\raggedcolumns
+\textbf{Candidatos no interior}
+
+Função objetivo:
+\(
+  f(x, y) = 2x^2 - y^2
+\)
+
+Calculando o gradiente
+\[
+  \nabla f = \vetor{4x}{-2y}
+\]
+Pontos críticos \(\nabla f = 0\)
+\[
+  \begin{cases}
+     4x = 0 \\
+    -2y = 0
+  \end{cases}
+\]
+Ponto crítico no interior da região \(P_0 = (0, 0)\)
+
+\textbf{Candidatos na fronteira}
+
+Restrição:
+\(
+  g(x, y) = 5x^2 + 4y^2 - 25
+\)
+
+Pelo método dos multiplicadores de Lagrange,\\
+devemos resolver o sistema
+\[
+  \begin{cases}
+    \nabla f = \lambda \nabla g \\
+    g(x, y) = 0
+  \end{cases}
+\]
+Calculando o gradiente
+\[
+  \nabla g = \vetor{10x}{8y}
+\]
+Temos
+\[
+\begin{cases}
+   4 x = \lambda 10 x \\
+  -2 y = \lambda  8 y \\
+  5x^2 + 4y^2 - 25 = 0
+\end{cases}
+\]
+Rearranjando
+\[
+\begin{cases}
+  x(2 - 5\lambda) = 0 \\
+  y(1 + 4\lambda) = 0 \\
+  5x^2 + 4y^2 = 25
+\end{cases}
+\]
+Da primeira equação
+\[
+  x(2 - 5\lambda) = 0
+\]
+concluímos que
+\[
+  x = 0
+  \quad \text{ou}\quad
+  \lambda = \frac{2}{5}
+\]
+\textbf{Caso 1}: \(x=0\)
+
+Usando $x=0$ na terceira equação
+\begin{align*}
+  x^2 + 4y^2 & = 25                           \\
+  4y^2       & = 25                           \\
+  y^2        & = \frac{25}{4}
+\end{align*}
+concluímos que
+\[
+  y = \frac{5}{2} \quad\text{ou}\quad y = -\frac{5}{2}
+\]
+Como $y\neq 0$, da segunda equação, temos
+\begin{align*}
+  y(1 + 4\lambda) & = 0            \\
+  1 + 4\lambda    & = 0            \\
+  4\lambda        & = -1           \\
+  \lambda         & = \frac{-1}{4}
+\end{align*}
+Obtemos os pontos:
+\[
+  P_1 = \left(0, -\frac{5}{2}\right)
+  \quad\text{e}\quad
+  P_2 = \left(0, \frac{5}{2}\right)
+\]
+
+\textbf{Caso 2}: \(\lambda = \frac{2}{5}\)
+
+Da segunda equação temos
+\begin{align*}
+  y(1 + 4\lambda)                  & = 0 \\[2mm]
+  y\left(1 + 4\,\frac{2}{5}\right) & = 0 \\[2mm]
+  \frac{13}{5}\, y                 & = 0 \\
+  y                                & = 0
+\end{align*}
+Substituindo na terceira
+\begin{align*}
+  5x^2 + 4y^2        & = 25                         \\
+  5x^2               & = 25                         \\
+  x^2                & = 5                          \\
+  x = \sqrt{5} \quad & \text{ou}\quad x = -\sqrt{5}
+\end{align*}
+Obtemos os pontos:
+\[
+  P_3 = \left(-\sqrt{5}, 0\right)
+  \quad\text{e}\quad
+  P_4 = \left(\sqrt{5}, 0\right)
+\]
+
+\textbf{Comparando os valores}
+
+Como a região é fechada e limitada, sabemos que existe um máximo e um
+mínimo globais. Para identificá-los avaliamos a função nos pontos
+candidatos
+\begin{align*}
+  f(0, 0)
+  & = \left(2x^2 - y^2\right)\evalat{(0, 0)}{} \\[2mm]
+  & = 0 - 0
+    = 0
+  \\
+  f\left(0, -\frac{5}{2}\right)
+  & = \left(2x^2 - y^2\right)\evalat{\left(0, -\sfrac{5}{2}\right)}{} \\[2mm]
+  & = 0 - \left(-\frac{5}{2}\right)^2
+    = \frac{-25}{4}
+  \\
+  f\left(0, \frac{5}{2}\right)
+  & = \left(2x^2 - y^2\right)\evalat{\left(0, \sfrac{5}{2}\right)}{}  \\[2mm]
+  & = 0 - \left(\frac{5}{2}\right)^2
+    = \frac{-25}{4}
+  \\
+  f\left(-\sqrt{5}, 0\right)
+  & = \left(2x^2 - y^2\right)\evalat{\left(-\sqrt{5}, 0\right)}{}  \\[2mm]
+  & = 2\left(-\sqrt{5}\right)^2 - 0
+    = 2\times 5 = 10
+  \\
+  f\left(\sqrt{5}, 0\right)
+  & = \left(2x^2 - y^2\right)\evalat{\left(\sqrt{5}, 0\right)}{}  \\[2mm]
+  & = 2\left(\sqrt{5}\right)^2 - 0
+    = 2\times 5 = 10
+\end{align*}
+
+O valor máximo de $f$ é
+\(f_{\text{max}} = 10\)
+e ocorre em
+\[
+  \left(\pm\sqrt{5}, 0\right)
+\]
+
+O valor mínimo de $f$ é
+\(f_{\text{min}} = \frac{-25}{4}\)
+e ocorre em
+\[
+  \left(0, \pm\frac{5}{2}\right)
+\]
+\end{multicols}
+\end{answer}
+
+%------------------------------------------------------------------------------%
+\end{document}
+%------------------------------------------------------------------------------%

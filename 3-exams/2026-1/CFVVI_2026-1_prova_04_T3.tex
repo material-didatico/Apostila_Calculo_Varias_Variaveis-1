@@ -1,0 +1,349 @@
+%------------------------------------------------------------------------------%
+\documentclass[a4paper,12pt,fleqn]{article}
+
+\usepackage{calculo_varias_variaveis-1}
+
+\ShowAnswers
+
+%------------------------------------------------------------------------------%
+\begin{document}
+
+\makeHeader{CFVVI}{Prova 4 -- Turma 3}{15/06/2026}
+
+\bigskip
+\textbf{Atenção}: a aplicação das regras do produto ou do quociente em casos
+nos quais um dos termos é constante \textbf{será considerada incorreta},
+por evidenciar compreensão inadequada das regras de derivação.
+
+% 01
+%------------------------------------------------------------------------------%
+\exercise{40}
+Considere a função
+\(
+f(x, y) = x^3 - 3x + y^2 - 4y
+\)
+\exerciseItem{5}  Calcule o gradiente de $f$
+\exerciseItem{5}  Calcule a hessiana de $f$
+\exerciseItem{15} Encontre os pontos críticos de $f$
+\exerciseItem{15} Classifique os pontos críticos de $f$
+
+\begin{answer}
+  \begin{multicols*}{2}
+    \textbf{a)} Gradiente de $f$
+
+    \[
+    f(x, y) = x^3 - 3x + y^2 - 4y
+    \]
+    Derivadas parciais
+    \begin{align*}
+      \D{f}{x} & = 3x^2-3 \\
+      \D{f}{y} & = 2y-4
+    \end{align*}
+    \[
+    \nabla f(x, y) = \vetor{3x^2-3}{2y-4}
+    \]
+
+    \textbf{b)} Hessiana de $f$
+
+    Derivadas segundas
+    \begin{align*}
+      \DS{g}{x}    & = 6x \\
+      \DS{g}{y}    & = 2 \\
+      \DM{g}{x}{x} & = 0
+    \end{align*}
+    \[
+    H(x, y) = \begin{bmatrix}
+      6x & 0 \\
+      0  & 2
+    \end{bmatrix}
+    \]
+
+    \textbf{c)} Pontos críticos $f$
+
+    \begin{align*}
+      \frac{df}{dx} & = 0     \\
+      3x^2 - 3      & = 0     \\
+      x             & = \pm 1 \\[2mm]
+      \frac{df}{dy} & = 0     \\
+      2y-4          & = 0     \\
+      y             & = 2
+    \end{align*}
+    Pontos críticos
+    \[
+    P_1 = \left(-1, 2 \right)
+    \qquad
+    P_2 = \left( 1, 2 \right)
+    \]
+
+    \textbf{d)} Classificação
+
+    Discriminante
+    \begin{align*}
+      D(x, y)
+      & = f_{xx}(x, y)f_{yy}(x, y)-\left(f_{xy}(x, y)\right)^2 \\
+      & = 6x \times 2 \\
+      & = 12x
+    \end{align*}
+    No ponto $P_1$
+    \[
+    D(1, 2)
+    = 12 \times 1
+    = 12
+    > 0
+    \]
+    Como
+    \[
+    f_{xx}(1, 2) = 6\times 1 = 6 > 0
+    \]
+    temos mínimo local
+
+    No ponto \(P_2\),
+    \[
+    D(-1, 2)
+    = 12 (-1)
+    = -12
+    < 0
+    \]
+    Logo é ponto de sela
+  \end{multicols*}
+\end{answer}
+
+% 02
+%------------------------------------------------------------------------------%
+\exercise{30}
+Considere a função
+\(
+f(x, y) = \sqrt{ x^2 + y + 3 }
+\)
+\exerciseItem{5}  Calcule o gradiente de $f$
+\exerciseItem{15} Construa a aproximação linear de $f$ centrada no ponto $(0, 1)$
+\exerciseItem{10} Encontre a aproximação para $f(1.8, 2.1)$
+
+\begin{answer}
+  \textbf{a)} Gradiente de $f$
+  \[
+  f_x(x, y)
+  = \frac{2x}{2\sqrt{x^2+y+3}}
+  = \frac{x}{\sqrt{x^2+y+3}}
+  \]
+  \[
+  f_y(x, y)
+  = \frac{1}{2\sqrt{x^2+y+3}}
+  \]
+  \[
+  \nabla f(x, y)
+  = \Vetor{\frac{x}{\sqrt{x^2+y+3}}}{\frac{1}{2\sqrt{x^2+y+3}}}
+  \]
+
+  \textbf{b)} Aproximação linear
+
+  No ponto \((2, 2)\)
+  \[
+  f(2, 2)
+  = \sqrt{4+2+3}
+  = \sqrt{9}
+  = 3
+  \]
+  \[
+  f_x(2, 2)
+  = \frac{2}{\sqrt{9}}
+  = \frac{2}{3}
+  \qquad
+  f_y(2, 2)
+  = \frac{1}{2\sqrt{9}}
+  = \frac{1}{6}
+  \]
+  A aproximação linear é
+  \begin{align*}
+    L(x, y)
+    & = f(2, 2) + f_x(2, 2)(x-2) + f_y(2, 2)(y-2) \\
+    & = 3 + \frac{2}{3}(x-2) + \frac{1}{6}(y-2)   \\
+    & = \frac{1}{6}\Big(18 + 4(x-2) + (y-2)\Big)
+  \end{align*}
+
+  \textbf{b)} Aproximação para $f(1.8, 2.1)$
+  \begin{align*}
+    f(1.8, 2.1)
+    & \approx L(1.8, 2.1) \\
+    & = \frac{1}{6}\Big(18 + 4(1,8-2) + (2,1-2)\Big) \\
+    & = \frac{1}{6}\Big(18 + 4(-0.2) + 0,1\Big) \\
+    & = \frac{1}{6}\Big(18 -0.8 + 0,1\Big) \\
+    & = \frac{17,3}{6}
+    = \frac{173}{60}
+  \end{align*}
+\end{answer}
+
+% 03
+%------------------------------------------------------------------------------%
+\exercise{30}
+Encontre os extremos absolutos da função
+\(
+  f(x, y) = x - y
+\)
+na região
+\(
+  \abs{x} \leq 9 - y^2
+\)
+
+\begin{answer}
+\begin{multicols*}{2}
+  \raggedcolumns
+  Candidatos no interior da região
+  \begin{align*}
+    \D{f}{x} & = 1 \\
+    \D{f}{y} & = -1
+  \end{align*}
+  Não existem pontos críticos, isto é, pontos onde \(\nabla f = 0\)
+  ou \(\nabla f\) não existe.
+  Portanto, nenhum ponto interior é candidato a extremo.
+
+  \bigskip
+  Desmembrando a fronteira
+  \(
+    \abs{x} = 9 - y^2
+  \)
+  em duas partes, uma com $x\geq 0$ e outra com $x\leq 0$
+
+  \hrulefill
+
+  Se \(x \geq 0\)
+  \begin{align*}
+    \abs{x} & = 9 - y^2 \\
+    x       & = 9 - y^2
+  \end{align*}
+  temos
+  \[
+    x_1(y) = 9 - y^2
+    \quad\text{com}\quad
+    y \in [-3, 3]
+  \]
+  Avaliando a função $f$ na fronteira 1
+  \begin{align*}
+    g_1(y) & = f\big(x_1(y), y\big)                     \\
+           & = \left(x - y\right)\evalat{x = 9 - y^2}{} \\
+           & = 9 - y^2 - y                              \\
+           & = 9 - y - y^2
+  \end{align*}
+  Candidatos a extremos na fronteira 1
+  \[
+    \frac{dg_1}{dy}
+    = \frac{d}{dy} \left(9 - y - y^2\right)
+    = -1 -2y
+  \]
+  \begin{align*}
+    \frac{dg_1}{dy} & = 0            \\
+    -1 -2y          & = 0            \\
+    2y              & = -1           \\
+    y               & = \frac{-1}{2}
+  \end{align*}
+  Incluindo os pontos $-3$ e $3$ temos os candidatos
+  \(\left\{-3, \frac{-1}{2}, 3\right\}\).
+  Voltando para o plano, temos
+  \begin{align*}
+    P_1
+    & = \left( x_1(-3),        -3 \right) \\
+    & = \left( 9 - (-3)^2 - 9, -3 \right) \\
+    & =      ( 0,              -3 )       \\[2mm]
+    P_2
+    & = \left( x_1\left(\frac{-1}{2}\right),    \frac{-1}{2} \right) \\
+    & = \left( 9 - \left(\frac{-1}{2}\right)^2, \frac{-1}{2} \right) \\
+    & = \left( 9 - \frac{1}{4},                 \frac{-1}{2} \right) \\
+    & = \left( \frac{35}{4},                    \frac{-1}{2} \right) \\[2mm]
+    P_3
+    & = \left( x_1(3),  3 \right) \\
+    & = \left( 9 - 3^2, 3 \right) \\
+    & =      ( 0,       3 )
+  \end{align*}
+  Avaliando a função $f$ em cada ponto candidato a extremo temos
+  \begin{align*}
+    f(0, -3)
+    & = \left(x - y\right)\evalat{(0, -3)}{} \\
+    & = 0 -(-3) \\
+    & = 3
+    \\
+    f\left(\frac{35}{4}, \frac{-1}{2}\right)
+    & = \left(x - y\right)\evalat{\left(\frac{35}{4}, \frac{-1}{2}\right)}{} \\
+    & = \frac{35}{4} - \frac{-1}{2} \\
+    & = \frac{35+2}{4} \\
+    & = \frac{37}{4} \\
+    & = 9,25
+    \\
+    f(0, 3)
+    & = \left(x - y\right)\evalat{(0, 3)}{} \\
+    & = 0 - 3 \\
+    & = -3
+  \end{align*}
+
+  \hrulefill
+
+  Se \(x\leq 0\)
+  \begin{align*}
+    \abs{x} & = 9 - y^2 \\
+    -x      & = 9 - y^2 \\
+    x       & = y^2 - 9
+  \end{align*}
+  temos
+  \[
+    x_2(y) = y^2 - 9
+    \quad\text{com}\quad
+    y \in [-3, 3]
+  \]
+  Avaliando a função $f$ na fronteira 2
+  \begin{align*}
+    g_2(y) & = f\big(x_2(y), y\big)                     \\
+           & = \left(x - y\right)\evalat{x = y^2 - 9}{} \\
+           & = y^2 - 9 - y                              \\
+           & = y^2 - y - 9
+  \end{align*}
+  Candidatos a extremos na fronteira 2
+  \[
+    \frac{dg_2}{dy}
+    = \frac{d}{dy} \left(y^2 - y - 9\right)
+    = 2y - 1
+  \]
+  \begin{align*}
+    \frac{dg_2}{dy} & = 0           \\
+    2y - 1          & = 0           \\
+    2y              & = 1           \\
+    y               & = \frac{1}{2}
+  \end{align*}
+  Incluindo os pontos $-3$ e $3$ temos os candidatos
+  \(\left\{-3, \frac{1}{2}, 3\right\}\).
+  Voltando para o plano, temos
+  \begin{align*}
+    P_4
+    & = \left( x_2(-3),    -3 \right) \\
+    & = \left( (-3)^2 - 9, -3 \right) \\
+    & =      ( 0,          -3 )       \\[2mm]
+    P_5
+    & = \left( x_2\left(\frac{1}{2}\right),    \frac{1}{2}\right) \\
+    & = \left( \left(\frac{1}{2}\right)^2 - 9, \frac{1}{2}\right) \\
+    & = \left( \frac{1}{4}-9,                  \frac{1}{2}\right) \\
+    & = \left( \frac{-35}{4},                  \frac{1}{2}\right) \\[2mm]
+    P_6
+    & = \left( x_2(3),  3 \right) \\
+    & = \left( 3^2 - 9, 3 \right) \\
+    & =      ( 0,       3 )
+  \end{align*}
+  Os pontos $(0, -3)$ e $(0, 3)$ já foram avaliados. Avaliando no ponto restante
+  \begin{align*}
+    f\left(\frac{-35}{4}, \frac{1}{2}\right)
+    & = \left(x - y\right)\evalat{\left(\frac{-35}{4}, \frac{1}{2}\right)}{} \\
+    & = \frac{-35}{4} - \frac{1}{2} \\
+    & = \frac{-35-2}{4} \\
+    & = \frac{-37}{4} \\
+    & = -9,25
+  \end{align*}
+
+  O valor máximo absoluto de $f$ na região é 9,25
+  e ocorre no ponto \(\left(\frac{35}{4}, \frac{-1}{2}\right)\)
+
+  \smallskip
+  O valor máximo absoluto de $f$ na região é $-9,25$
+  e ocorre no ponto \(\left(\frac{-35}{4}, \frac{1}{2}\right)\)
+\end{multicols*}
+\end{answer}
+
+%------------------------------------------------------------------------------%
+\end{document}
+%------------------------------------------------------------------------------%

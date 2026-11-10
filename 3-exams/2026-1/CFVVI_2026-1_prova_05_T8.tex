@@ -1,0 +1,272 @@
+%------------------------------------------------------------------------------%
+\documentclass[a4paper,12pt,fleqn]{article}
+
+\usepackage{calculo_varias_variaveis-1}
+
+\ShowAnswers
+
+%------------------------------------------------------------------------------%
+\begin{document}
+
+\makeHeader{CFVVI}{Prova 5 -- Turma 8}{06/07/2026}
+
+\bigskip
+\textbf{Atenção}: a aplicação das regras do produto ou do quociente em casos
+nos quais um dos termos é constante \textbf{será considerada incorreta},
+por evidenciar compreensão inadequada das regras de derivação.
+
+% 01
+%------------------------------------------------------------------------------%
+\exercise{25}
+Converta a equação em coordenadas polares
+\(
+  r = 4\sin\theta
+\)
+para sua forma em coordenadas cartesianas e
+mostre que ela representa uma cônica
+
+\begin{answer}
+\begin{multicols}{2}
+\raggedcolumns
+Utilizamos as relações fundamentais
+\begin{gather*}
+  x = r \cos\theta \\
+  y = r \sin\theta \\
+  r^2 = x^2 + y^2
+\end{gather*}
+temos
+\begin{align*}
+  r             & = 4 \sin\theta    \\
+  r^2           & = 4\, r \sin\theta \\
+  x^2 + y^2     & = 4 y            \\
+  x^2 + y^2 -4y & = 0
+\end{align*}
+Como a equação é uma expressão envolvendo termos de segundo grau em $x$ e $y$
+ela corresponde a uma cônica.
+
+\bigskip
+\textbf{Análise extra:}
+Completando quadrados temos
+\begin{align*}
+  x^2 + y^2 -4y     & = 0 \\
+  x^2 + y^2 -4y + 4 & = 4 \\
+  x^2 + (y-2)^2     & = 4
+\end{align*}
+ou seja, é a equação de uma circunferência de raio 2 centrada em $(0, 2)$
+\end{multicols}
+\end{answer}
+
+% 02
+%------------------------------------------------------------------------------%
+\exercise{25}
+Determine
+forma polar,
+módulo,
+argumento,
+parte real e imaginária
+de \(z^4\) para
+\[
+  z = \frac{(3-i)(2+i)}{1-2i}
+\]
+\textit{Use a aproximação \(\tan\left(\sfrac{5}{4}\right) = 3\)}
+
+
+\begin{answer}
+\begin{multicols}{2}
+\raggedcolumns
+\begin{align*}
+  z
+  & = \frac{(3-i)(2+i)}{1-2i}               \\[2mm]
+  & = \frac{6+3i-2i-i^2}{1-2i}              \\[2mm]
+  & = \frac{6+3i-2i+1}{1-2i}                \\[2mm]
+  & = \frac{7+i}{1-2i}                      \\[2mm]
+  & = \frac{7+i}{1-2i} \, \frac{1+2i}{1+2i} \\[2mm]
+  & = \frac{(7+i)(1+2i)}{1^2 + 2^2}         \\[2mm]
+  & = \frac{7+14i+i+2i^2}{5}                \\[2mm]
+  & = \frac{7+14i+i-2}{5}                   \\[2mm]
+  & = \frac{5+15i}{5}                       \\[2mm]
+  & = 1 + 3i
+\end{align*}
+Módulo de $z$
+\[
+  \rho
+  = \abs{z}
+  = \sqrt{1^2 + 3^2}
+  = \sqrt{10}
+\]
+Módulo de $z$
+\begin{align*}
+  \phi
+  & = \arctan\left(\frac{\Im(z)}{\Re(z)}\right) \\[2mm]
+  & = \arctan\left(\frac{3}{1}\right)           \\[2mm]
+  & = \arctan\left(3\right)                     \\[2mm]
+  & = \frac{5}{4}
+\end{align*}
+A representação polar de $z$ é
+\begin{align*}
+  z
+  & = \rho\left( \cos(\phi) + i \sin(\phi) \right) \\[2mm]
+  & = \sqrt{10}\left(
+      \cos\left(\frac{5}{4}\right)
+      + i \sin\left(\frac{5}{4}\right)
+      \right)
+\end{align*}
+Pela primeira fórmula de De Moivre,\\
+o módulo de $z^4$ é
+\[
+  \abs{z^4}
+  = \abs{z}^4
+  = \left(\sqrt{10}\right)^4
+  = 10^{\sfrac{4}{2}}
+  = 10^2
+  = 100
+\]
+o argumento é
+\[
+  \arg\left(z^4\right)
+  = 4 \arg(z)
+  = 4 \phi
+  = 4 \frac{5}{4}
+  = 5
+\]
+Forma polar de $z^4$
+\begin{align*}
+  z^4
+  & = \rho^4 \Big(\cos(4\phi) + i \sin(4\phi)\Big) \\[2mm]
+  & = 100\left(\cos\left(5\right) + i \sin\left(5\right)\right)
+\end{align*}
+Partes real e imaginárias de $z^4$
+\begin{align*}
+  \Re\left(z^4\right) & = 100\cos\left(5\right)   \\[2mm]
+  \Im\left(z^4\right) & = 100\sin\left(5\right)
+\end{align*}
+\end{multicols}
+\end{answer}
+
+% 03
+%------------------------------------------------------------------------------%
+\exercise{50}
+Determine o valor mínimo de
+\(
+  x^2 + y^2
+\)
+sujeito à restrição
+\(
+  xy = 4
+\)
+
+\begin{answer}
+\begin{multicols}{2}
+Função objetivo:
+\(
+  f(x, y) = x^2 + y^2
+\)
+
+Restrição:
+\(
+  g(x, y) = xy - 4
+\)
+
+Pelo método dos multiplicadores de Lagrange,\\
+devemos resolver o sistema
+\[
+\begin{cases}
+  \nabla f = \lambda \nabla g \\
+  g(x, y) = 0
+\end{cases}
+\]
+Calculando os gradientes
+\[
+  \nabla f = \vetor{2x}{2y}
+\]
+\[
+  \nabla g = \vetor{y}{x}
+\]
+Temos
+\[
+\begin{cases}
+  2x = \lambda y \\
+  2y = \lambda x \\
+  xy - 4 = 0
+\end{cases}
+\]
+Rearranjando
+\[
+\begin{cases}
+  x = \dfrac{\lambda y}{2} \\[2mm]
+  y = \dfrac{\lambda x}{2} \\[2mm]
+  xy = 4
+\end{cases}
+\]
+Da terceira equação sabemos que $x\neq 0$ e  $y\neq 0$
+
+Isolando $x$ na primeira equação
+\[
+  x = \frac{\lambda y}{2}
+\]
+substituindo na segunda
+\begin{align*}
+  y & = \frac{\lambda}{2} x  \\[2mm]
+  y & = \frac{\lambda}{2} \frac{\lambda}{2} y \\[2mm]
+  1 & = \frac{\lambda^2}{4} \\[2mm]
+  4 & = \lambda^2
+\end{align*}
+Portanto
+\(\lambda=2\) ou \(\lambda=-2\)
+
+ \textbf{Caso 1}: \(\lambda=2\)
+\[
+  x
+  = \frac{\lambda y}{2}
+  = \frac{2y}{2}
+  = y
+\]
+Usando a terceira equação
+\begin{align*}
+  xy & = 4 \\
+  x^2 & = 4
+\end{align*}
+portanto
+\(
+  x = -2
+\) ou
+\(
+  x = 2
+\)
+Obtemos os pontos:
+\[
+  P_1 = (2, 2)
+  \quad\text{e}\quad
+  P_2 = (-2, -2)
+\]
+
+\textbf{Caso 2}: \(\lambda=-2\)
+\[
+  x
+  = \frac{\lambda y}{2}
+  = \frac{-2y}{2}
+  = -y
+\]
+Usando a terceira equação
+\begin{align*}
+  xy    & = 4 \\
+  (-y)y & = 4 \\
+  -y^2  & = 4
+\end{align*}
+Não existem soluções reais para este caso
+
+
+Calculando a função nos pontos
+\begin{gather*}
+  f( 2, 2) = 2^2 + 2^2 = 8 \\
+  f(-2,-2) = (-2)^2 + (-2)^2 = 8
+\end{gather*}
+Portanto, o valor mínimo é 8 e acontece nos pontos
+\((2, 2)\) e
+\((-2, -2)\)
+\end{multicols}
+\end{answer}
+
+%------------------------------------------------------------------------------%
+\end{document}
+%------------------------------------------------------------------------------%
