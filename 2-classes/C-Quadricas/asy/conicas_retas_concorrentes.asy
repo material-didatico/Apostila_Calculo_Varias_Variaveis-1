@@ -17,6 +17,8 @@ quadrics.drawCone(h, lightblue+opacity(0.6));
 
 //-----------------------------------------------------------------------------
 
+h = 2.95;
+
 draw((-h, 0, -h)--( h, 0, h), pen_conica);
 draw(( h, 0, -h)--(-h, 0, h), pen_conica);
 

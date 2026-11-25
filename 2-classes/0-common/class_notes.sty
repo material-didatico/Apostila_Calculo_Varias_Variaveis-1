@@ -114,23 +114,13 @@
 \setlength{\TPVertModule}{0.11111\paperheight}
 
 \renewcommand{\emph}[1]{{\color{blue}{#1}}}
-\newcommand{\memph} [1]{{\color{blue}\bm{#1}}}
+\newcommand{\memph} [1]{{\color{blue}\mathbf{#1}}}
 
 % Set vertical space on align
 \setlength{\jot}{8pt}
 
 % New commands
 %------------------------------------------------------------------------------%
-
-% % Add a frame with one figure
-% \newcommand{\framedgraphic}[3]%
-% {%
-%   \begin{frame}{#1}%
-%     \centering%
-%     \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{#2}%
-%     #3%
-%   \end{frame}%
-% }
 
 % Add a frame with one figure
 %   #1 - [*] don't change image size
@@ -210,7 +200,6 @@
   #3%
   \end{textblock}%
 }
-
 
 % Add a figure on a fixed position
 %   #1 - [*] don't change image size
