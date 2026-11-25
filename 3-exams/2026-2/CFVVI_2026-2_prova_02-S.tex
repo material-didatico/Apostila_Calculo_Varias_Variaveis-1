@@ -1,0 +1,270 @@
+%------------------------------------------------------------------------------%
+\documentclass[a4paper,12pt,fleqn]{article}
+
+\usepackage{calculo_varias_variaveis-1}
+
+\ShowAnswers
+
+%------------------------------------------------------------------------------%
+\begin{document}
+
+\makeHeader{CFVVI}{Prova 2 -- S}{2026-2}
+
+\bigskip
+\textbf{Atenção}: a aplicação das regras do produto ou do quociente em casos
+nos quais um dos termos é constante \textbf{será considerada incorreta},
+por evidenciar compreensão inadequada das regras de derivação.
+
+% 01
+%------------------------------------------------------------------------------%
+\exercise{25\%}
+Calcule a derivada parcial mista
+\(
+  f_{xy}(x,y)
+\)
+da função
+\(
+  f(x,y)=x^2\cos(xy)+e^{x+y}\sin(y)
+\),
+na ordem indicada pela notação.
+
+\begin{answer}
+Inicialmente, calculamos a derivada parcial em relação a $x$, considerando
+$y$ constante:
+\begin{align*}
+f_x(x,y)
+={}&2x\cos(xy)-x^2y\sin(xy)\\
+&+e^{x+y}\sin(y)
+\end{align*}
+
+Agora, derivamos a expressão obtida em relação a $y$:
+\begin{align*}
+f_{xy}(x,y)
+={}&-2x^2\sin(xy)-2xy\sin(xy)\\
+&-x^3y\cos(xy)-x^2\sin(xy)\\
+&+e^{x+y}\sin(y)+e^{x+y}\cos(y)
+\end{align*}
+
+Agrupando os termos
+\[
+\boxed{
+\begin{aligned}
+f_{xy}(x,y)
+={}&-(3x^2+2xy)\sin(xy)\\
+&-x^3y\cos(xy)\\
+&+e^{x+y}\left(\sin(y)+\cos(y)\right)
+\end{aligned}
+}
+\]
+\end{answer}
+
+% 02
+%------------------------------------------------------------------------------%
+\exercise{25\%}
+Determine se existe o limite
+\(
+  \lim_{(x,y)\to(0,0)}
+  \frac{x^2y}{x^4+y^2}
+\)
+
+\begin{answer}
+Para investigar a existência do limite, podemos analisar seu comportamento
+ao longo de diferentes caminhos que se aproximam da origem.
+
+Inicialmente, considere o caminho $y=0$. Nesse caso,
+\[
+\frac{x^2\cdot 0}{x^4+0^2}=0
+\]
+Portanto,
+\[
+\lim_{x\to 0}\frac{x^2\cdot 0}{x^4+0^2}=0
+\]
+
+Agora, considere uma família de caminhos da forma
+\[
+y=mx^2
+\]
+em que $m$ é uma constante real.
+
+Substituindo na expressão do limite:
+\[
+\begin{aligned}
+\frac{x^2(mx^2)}{x^4+(mx^2)^2}
+&=\frac{mx^4}{x^4+m^2x^4}\\
+&=\frac{mx^4}{x^4(1+m^2)}\\
+&=\frac{m}{1+m^2}
+\end{aligned}
+\]
+Assim,
+\[
+\lim_{x\to 0}
+\frac{x^2(mx^2)}{x^4+(mx^2)^2}
+=\frac{m}{1+m^2}
+\]
+
+O resultado depende do valor de $m$. Por exemplo, para $m=0$,
+obtemos
+\[
+\lim_{x\to 0}f(x,0)=0
+\]
+Enquanto para $m=1$,
+\[
+\lim_{x\to 0}f(x,x^2)=\frac{1}{2}
+\]
+
+Como os limites obtidos por dois caminhos distintos são diferentes,
+concluímos que o limite não existe.
+\end{answer}
+
+% 03
+%------------------------------------------------------------------------------%
+\exercise{25\%}
+Dada a equação
+\(
+  x^2 + xy + y^2 = 3 + e - e^{xy}
+\)
+determine $\frac{dy}{dx}$ por derivação implícita e calcule seu valor
+no ponto $(1, 1)$.
+
+\begin{answer}
+Derivamos implicitamente ambos os lados da equação em relação a $x$,
+considerando $y$ uma função de $x$:
+\[
+\frac{d}{dx}
+\left(x^2+xy+y^2+e^{xy}\right)
+=\frac{d}{dx}(3+e)
+\]
+Aplicando as regras de derivação:
+\[
+2x+y+x\frac{dy}{dx}
++2y\frac{dy}{dx}
++e^{xy}\left(y+x\frac{dy}{dx}\right)=0
+\]
+Agrupando os termos que contêm $\frac{dy}{dx}$:
+\[
+x\frac{dy}{dx}
++2y\frac{dy}{dx}
++xe^{xy}\frac{dy}{dx}
+=-2x-y-ye^{xy}
+\]
+Colocando $\frac{dy}{dx}$ em evidência:
+\[
+\left(x+2y+xe^{xy}\right)\frac{dy}{dx}
+=-2x-y-ye^{xy}
+\]
+Isolando a derivada:
+\[
+\frac{dy}{dx}
+=
+-\frac{2x+y+ye^{xy}}
+{x+2y+xe^{xy}}
+\]
+Agora, substituímos o ponto $(1,1)$:
+\[
+\left.\frac{dy}{dx}\right|_{(1,1)}
+=
+-\frac{2+1+e}{1+2+e}
+\]
+Simplificando:
+\[
+\left.\frac{dy}{dx}\right|_{(1,1)}
+=-\frac{3+e}{3+e}
+\]
+Portanto,
+\[
+\boxed{
+\left.\frac{dy}{dx}\right|_{(1,1)}=-1
+}
+\]
+\end{answer}
+
+% 04
+%------------------------------------------------------------------------------%
+\exercise{25\%}
+Utilize a regra da cadeia para calcular
+\(
+  \D{z}{x}(1,1)
+\) sabendo que
+\[
+  z=\sin(u v)+u\ln(w^2+1)+v^2w
+  \qquad
+  u=x+y^2
+  \qquad
+  v=x^2-y
+  \qquad
+  w=xy+1
+\]
+
+\begin{answer}
+Como $z$ depende de $u$, $v$ e $w$, e essas variáveis dependem de $x$,
+utilizamos a regra da cadeia:
+\[
+\frac{\partial z}{\partial x}
+=
+\frac{\partial z}{\partial u}\frac{\partial u}{\partial x}
++
+\frac{\partial z}{\partial v}\frac{\partial v}{\partial x}
++
+\frac{\partial z}{\partial w}\frac{\partial w}{\partial x}
+\]
+
+Inicialmente, calculamos as derivadas parciais de $z$:
+\begin{align*}
+\frac{\partial z}{\partial u}
+&=v\cos(uv)+\ln(w^2+1)\\
+\frac{\partial z}{\partial v}
+&=u\cos(uv)+2vw\\
+\frac{\partial z}{\partial w}
+&=\frac{2uw}{w^2+1}+v^2
+\end{align*}
+
+Também calculamos as derivadas das variáveis intermediárias:
+\begin{align*}
+\frac{\partial u}{\partial x}&=1\\
+\frac{\partial v}{\partial x}&=2x\\
+\frac{\partial w}{\partial x}&=y
+\end{align*}
+
+Substituindo na regra da cadeia
+\begin{align*}
+\frac{\partial z}{\partial x}
+={}&\left(v\cos(uv)+\ln(w^2+1)\right)\\
+&+\left(u\cos(uv)+2vw\right)(2x)\\
+&+\left(\frac{2uw}{w^2+1}+v^2\right)y
+\end{align*}
+
+Agora, calculamos os valores de $u$, $v$ e $w$ no ponto $(1,1)$:
+\begin{align*}
+u(1,1)&=1+1^2=2\\
+v(1,1)&=1^2-1=0\\
+w(1,1)&=1\cdot1+1=2
+\end{align*}
+
+Além disso
+\begin{align*}
+\left.\frac{\partial u}{\partial x}\right|_{(1,1)}&=1\\
+\left.\frac{\partial v}{\partial x}\right|_{(1,1)}&=2\\
+\left.\frac{\partial w}{\partial x}\right|_{(1,1)}&=1
+\end{align*}
+
+Substituindo todos os valores
+\begin{align*}
+\frac{\partial z}{\partial x}(1,1)
+={}&\left(0\cos(0)+\ln(2^2+1)\right)\\
+&+\left(2\cos(0)+2\cdot0\cdot2\right)(2)\\
+&+\left(\frac{2\cdot2\cdot2}{2^2+1}+0^2\right)(1)\\
+={}&\ln(5)+4+\frac{8}{5}
+\end{align*}
+
+Portanto
+\[
+\boxed{
+\frac{\partial z}{\partial x}(1,1)
+=\ln(5)+\frac{28}{5}
+}
+\]
+\end{answer}
+
+%------------------------------------------------------------------------------%
+\end{document}
+%------------------------------------------------------------------------------%

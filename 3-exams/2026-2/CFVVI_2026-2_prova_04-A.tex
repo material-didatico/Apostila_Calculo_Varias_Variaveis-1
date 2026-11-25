@@ -1,0 +1,401 @@
+%------------------------------------------------------------------------------%
+\documentclass[a4paper,12pt,fleqn]{article}
+
+\usepackage{calculo_varias_variaveis-1}
+
+\ShowAnswers
+
+%------------------------------------------------------------------------------%
+\begin{document}
+
+\makeHeader{CFVVI}{Prova 4 -- A}{2026-2}
+
+\bigskip
+\textbf{Atenção}: a aplicação das regras do produto ou do quociente em casos
+nos quais um dos termos é constante \textbf{será considerada incorreta},
+por evidenciar compreensão inadequada das regras de derivação.
+
+% 01
+%------------------------------------------------------------------------------%
+\exercise{50}
+Considere a função
+\(
+  f(x, y) = x^2e^{-x} + y^2e^{-y}
+\)
+\exerciseItem{10} Calcule o gradiente de $f$
+\exerciseItem{10} Calcule a hessiana de $f$
+\exerciseItem{15} Encontre os pontos críticos de $f$
+\exerciseItem{15} Classifique os pontos críticos de $f$
+
+\begin{answer}
+  \textbf{a)} Gradiente de $f$
+  \[
+    f(x, y) = x^2e^{-x} + y^2e^{-y}
+  \]
+  Derivadas parciais
+  \begin{align*}
+    \D{f}{x} & = 2xe^{-x} - x^2e^{-x} = xe^{-x}(2-x) \\
+    \D{f}{y} & = 2ye^{-y} - y^2e^{-y} = ye^{-y}(2-y)
+  \end{align*}
+  \[
+    \nabla f(x, y) = \vetor{xe^{-x}(2-x)}{ye^{-y}(2-y)}
+  \]
+
+  \bigskip
+  \textbf{b)} Hessiana de $f$
+
+  Derivadas segundas
+  \begin{align*}
+    \DS{g}{x}    & = e^{-x}(x^2-4x+2) \\
+    \DS{g}{y}    & = e^{-y}(y^2-4y+2) \\
+    \DM{g}{x}{x} & = 0
+  \end{align*}
+  \[
+  H(x, y) = \begin{bmatrix}
+    e^{-x}(x^2-4x+2) & 0                \\
+    0                & e^{-y}(y^2-4y+2)
+  \end{bmatrix}
+  \]
+
+  \bigskip
+  \textbf{c)} Pontos críticos $f$
+
+  \begin{align*}
+    \D{f}{x}     & = 0                              \\
+    xe^{-x}(2-x) & = 0                              \\
+    x            & = 0 \quad\text{ ou }\qquad x = 2 \\[2mm]
+    \D{f}{y}     & = 0                              \\
+    ye^{-y}(2-y) & = 0                              \\
+    y            & = 0 \quad\text{ ou }\qquad y = 2
+  \end{align*}
+  Pontos críticos
+  \[
+    P_1 = \left(0, 0 \right)
+    \qquad
+    P_2 = \left(0, 2 \right)
+    \qquad
+    P_3 = \left(2, 0 \right)
+    \qquad
+    P_4 = \left(2, 2 \right)
+  \]
+
+  \bigskip
+  \textbf{d)} Classificação
+
+  Discriminante
+  \[
+    D(x, y)
+    = f_{xx}(x, y)f_{yy}(x, y) - \left(f_{xy}(x, y)\right)^2
+    = f_{xx}(x, y)f_{yy}(x, y)
+  \]
+
+  No ponto $P_1 = (0, 0)$
+  \[
+    f_{xx}(0, 0)
+    = \left(e^{-x}(x^2-4x+2)\right) \evalat{(0, 0)}{}
+    = e^{0}(0^2 - 4\times 0 + 2)
+    = 2
+  \]
+  \[
+    f_{yy}(0, 0)
+    = \left( e^{-y}(y^2-4y+2) \right) \evalat{(0, 0)}{}
+    = e^{0}(0^2 - 4 \times 0 + 2)
+    = 2
+  \]
+  \[
+    D(0, 0) = 2 \times 2 = 4 > 0
+  \]
+  \[
+    f_{xx}(0, 0) = 2 > 0
+  \]
+  temos um mínimo local
+
+
+  No ponto $P_2 = (0, 2)$
+  \[
+    f_{xx}(0, 2)
+    = \left(e^{-x}(x^2-4x+2)\right) \evalat{(0, 2)}{}
+    = e^{0}(0^2 - 4\times 0 + 2)
+    = 2
+  \]
+  \[
+    f_{yy}(0, 2)
+    = \left( e^{-y}(y^2-4y+2) \right) \evalat{(0, 2)}{}
+    = e^{-2}(2^2 - 4 \times 2 + 2)
+    = -2e^{-2}
+  \]
+  \[
+    D(0, 2) = 2 (-2 e^{-2}) = -4e^{-2} < 0
+  \]
+  temos um ponto de sela
+
+
+  No ponto $P_3 = (2, 0)$
+  \[
+    f_{xx}(2, 0)
+    = \left(e^{-x}(x^2-4x+2)\right) \evalat{(2, 0)}{}
+    = e^{-2}(2^2 - 4 \times 2 + 2)
+    = -2e^{-2}
+  \]
+  \[
+    f_{yy}(2, 0)
+    = \left( e^{-y}(y^2-4y+2) \right) \evalat{(2, 0)}{}
+    = e^{0}(0^2 - 4\times 0 + 2)
+    = 2
+  \]
+  \[
+    D(2, 0) = (-2 e^{-2})2  = -4e^{-2} < 0
+  \]
+  temos um ponto de sela
+
+  No ponto $P_4 = (2, 2)$
+  \[
+    f_{xx}(2, 2)
+    = \left(e^{-x}(x^2-4x+2)\right) \evalat{(2, 2)}{}
+    = e^{-2}(2^2 - 4 \times 2 + 2)
+    = -2e^{-2}
+  \]
+  \[
+    f_{yy}(0, 0)
+    = \left( e^{-y}(y^2-4y+2) \right) \evalat{(2, 2)}{}
+    = e^{-2}(2^2 - 4 \times 2 + 2)
+    = -2e^{-2}
+  \]
+  \[
+    D(2, 2) = (-2e^{-2})(-2e^{-2}) > 0
+  \]
+  \[
+    f_{xx}(2, 2) = -2e^{-2} < 0
+  \]
+  temos um máximo local
+\end{answer}
+
+% 02
+%------------------------------------------------------------------------------%
+\exercise{50}
+Determine os valores máximo e mínimo absolutos da função
+\[
+  h(x, y) = \ln(x+1) + \ln(y+1)
+\]
+na região compacta
+\(
+  R = \left\{(x, y)\in\R^2 \st x \geq 0, \ y \geq 0, \ x + y \leq 1 \right\}
+\)
+e apresente os pontos em que esses valores são atingidos.
+
+Utilize o fato que
+\[
+  0 < \ln\left(\frac{8}{4}\right) < \ln\left(\frac{9}{4}\right)
+\]
+\textbf{Atenção}: A existência ou inexistência de cada ponto candidato deve ser justificada
+
+\begin{answer}
+
+  A região $R$ é um triângulo fechado e limitado.
+  Como a função $h$ é contínua em $R$ ela possui máximo e mínimo absolutos nessa região.
+  Para determinar esses extremos, investigamos os pontos críticos no interior da região
+  e os extremos da função em sua fronteira.
+
+  \bigskip
+  \textbf{1. Pontos críticos no interior da região}
+
+  \begin{align*}
+    \D{h}{x}
+    & = \D{}{x}\left( \ln(x+1) + \ln(y+1) \right) \\
+    & = \D{}{x}\ln(x+1) \\
+    & = \frac{1}{x+1} \D{}{x}(x+1) \\
+    & = \frac{1}{x+1}
+    \\[5mm]
+    \D{h}{y}
+    & = \D{}{y}\left( \ln(x+1) + \ln(y+1) \right) \\
+    & = \D{}{y}\ln(y+1) \\
+    & = \frac{1}{y+1} \D{}{y}(y+1) \\
+    & = \frac{1}{y+1}
+  \end{align*}
+  Não existem onde \(\nabla h = 0\) e
+  os pontos onde \(\nabla h\) não existe
+  (retas
+  \(
+    x = -1
+  \)
+  e
+  \(
+    y = -1
+  \))
+  não pertencem ao domínio de $h$, nem estão na região $R$.
+  Portanto, nenhum ponto interior é candidato a extremo.
+
+  \bigskip
+  \textbf{2. Análise da fronteira}
+
+  A fronteira da região é formada por três segmentos de reta
+
+  \medskip
+  \textbf{Segmento 1:} $x=0$ e $0\leq y\leq 1$
+
+  Substituindo $x=0$ na função, obtemos
+  \[
+    p(y)
+    = h(0, y)
+    = \left( \ln(x+1) + \ln(y+1)\right) \evalat{(0, y)}{}
+    = \ln(1) + \ln(y+1)
+    = \ln(y+1)
+  \]
+  Derivando em relação a $y$,
+  \[
+    \frac{dp}{dy}
+    = \frac{d}{dy} \ln(y+1)
+    = \frac{1}{y+1}
+  \]
+  Como a derivada existe e não é zero no intervalo $0\leq y\leq 1$
+  os únicos candidatos são os extremos do intervalo $y=0$ e $y=1$
+
+  Retornando para o plano temos os pontos
+  \[
+    P_1 = (0, 0)
+    \qquad
+    P_2 = (0, 1)
+  \]
+  \[
+    h(0, 0)
+    = p(0)
+    = \ln(y+1) \evalat{0}{}
+    = \ln(1)
+    = 0
+  \]
+  \[
+    h(0, 1)
+    = p(1)
+    = \ln(y+1) \evalat{1}{}
+    = \ln 2
+  \]
+
+  \medskip
+  \textbf{Segmento 2:} $y=0$ e $0\leq x\leq 1$
+
+  Substituindo $y=0$ na função,
+  \[
+    q(x)
+    = h(x, 0)
+    = \ln(x+1) + \ln(1)
+    = \ln(x+1)
+  \]
+  Derivando em relação a $x$,
+  \[
+    \frac{dq}{dx}
+    = \frac{d}{dy} \ln(x+1)
+    = \frac{1}{x+1}
+  \]
+  Como a derivada existe e não é zero no intervalo $0\leq x\leq 1$
+  os únicos candidatos são os extremos do intervalo $x=0$ e $x=1$
+
+  Retornando para o plano temos os pontos
+  \[
+    P_1 = (0, 0) \quad \text{(repetido)}
+    \qquad
+    P_3 = (1, 0)
+  \]
+  \[
+    h(1, 0)
+    = q(1)
+    = \ln(x+1) \evalat{1}{}
+    = \ln 2
+  \]
+
+  \medskip
+  \textbf{Segmento 3:} $x+y=1$, com $0\leq x\leq 1$
+
+  Nesse segmento, podemos escrever
+  \[
+    y = 1 - x
+  \]
+  Substituindo na função,
+  \[
+    r(x)
+    = h(x, 1-x)
+    = \ln(x+1) + \ln(2-x)
+  \]
+  Derivando em relação a $x$
+  \begin{align*}
+    \frac{dr}{dx}
+    & = \frac{d}{dx}\left(\ln(x+1) + \ln(2-x)\right) \\
+    & = \frac{1}{x+1}\frac{d}{dx}(x+1) + \frac{1}{2-x}\frac{d}{dx}(2-x) \\
+    & = \frac{1}{x+1} - \frac{1}{2-x} \\
+    & = \frac{2-x}{(x+1)(2-x)} - \frac{x+1}{(x+1)(2-x)} \\
+    & = \frac{2 - x - (x + 1)}{(x+1)(2-x)} \\
+    & = \frac{-2x + 1}{(x+1)(2-x)}
+  \end{align*}
+  A derivada não existe em $x=-1$ e $x=2$ ambos fora do intervalo.
+  Igualando a derivada a zero temos
+  \begin{align*}
+    \frac{-2x + 1}{(x+1)(2-x)} & = 0 \\
+    -2x + 1 & = 0 \\
+    x & = \frac{1}{2}
+  \end{align*}
+  Os candidatos a extremos de $r(x)$ são
+  \[
+    x_1 = 0 \qquad
+    x_2 = \frac{1}{2} \qquad
+    x_3 = 1
+  \]
+  Em duas dimensões
+  \[
+    y_1 = 1 - x_1 = 1
+  \]
+  \[
+    y_2 = 1 - x_2 = \frac{1}{2}
+  \]
+  \[
+    y_3 = 1 - x_3 = 0
+  \]
+  Os pontos $(0, 1)$ e $(1, 0)$ já foram avaliados, falta o ponto
+  \(
+    P_4 = \left(\frac{1}{2}, \frac{1}{2}\right)
+  \)
+  \begin{align*}
+    h\left(\frac{1}{2}, \frac{1}{2}\right)
+    & = r\left(\frac{1}{2}\right) \\
+    & = \left(\ln(x+1) + \ln(2-x)\right)\evalat{\sfrac{1}{2}}{} \\
+    & = \ln\left(\frac{1}{2}+1\right) + \ln\left(2-\frac{1}{2}\right) \\
+    & = \ln\left(\frac{3}{2}\right) + \ln\left(\frac{3}{2}\right) \\
+    & = 2\ln\left(\frac{3}{2}\right)\\
+    & = \ln\left(\frac{9}{4}\right)
+  \end{align*}
+
+  \bigskip
+  \textbf{3. Comparação dos valores encontrados}
+
+  Reunindo os valores obtidos na análise da fronteira, temos:
+  \begin{align*}
+    h(0, 0)                                & = 0                                    \\
+    h(0, 1)                                & = \ln(2) = \ln\left(\frac{8}{4}\right) \\
+    h(1, 0)                                & = \ln(2) = \ln\left(\frac{8}{4}\right) \\
+    h\left(\frac{1}{2}, \frac{1}{2}\right) & = 2\ln\left(\frac{9}{4}\right)
+  \end{align*}
+  Como
+  \[
+    0 < \ln\left(\frac{8}{4}\right) < \ln\left(\frac{9}{4}\right)
+  \]
+
+  O mínimo absoluto é
+  \(
+    h_{\min} = 0
+  \)
+  atingido no ponto
+  \(
+    (0, 0)
+  \)
+
+  O máximo absoluto é
+  \(
+    h_{\max} = \ln\left(\frac{9}{4}\right)
+  \)
+  atingido no ponto
+  \(
+    \left(\frac{1}{2}, \frac{1}{2}\right)
+  \)
+\end{answer}
+
+%------------------------------------------------------------------------------%
+\end{document}
+%------------------------------------------------------------------------------%

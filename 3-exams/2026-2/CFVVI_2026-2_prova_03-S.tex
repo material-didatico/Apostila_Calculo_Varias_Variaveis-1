@@ -1,0 +1,146 @@
+%------------------------------------------------------------------------------%
+\documentclass[a4paper,12pt,fleqn]{article}
+
+\usepackage{calculo_varias_variaveis-1}
+
+\ShowAnswers
+
+%------------------------------------------------------------------------------%
+\begin{document}
+
+\makeHeader{CFVVI}{Prova 3 -- S}{2026-2}
+
+\bigskip
+\textbf{Atenção}: a aplicação das regras do produto ou do quociente em casos
+nos quais um dos termos é constante \textbf{será considerada incorreta},
+por evidenciar compreensão inadequada das regras de derivação.
+
+% 01
+%------------------------------------------------------------------------------%
+\exercise{50\%}
+Dada a função
+\(
+  f(x, y) = x^2e^y + y\cos(xy) + \ln(x+1)
+\)
+
+\exerciseItem{20\%}
+Determine o gradiente de $f$ nos pontos $P=(0, 0)$ e $Q=(1, 0)$.
+
+\exerciseItem{30\%}
+Calcule a derivada direcional de $f$ em $P=(0, 0)$, na direção do vetor $\vec{v}=(8, -6)$.
+
+\begin{answer}
+As derivadas parciais de $f$ são
+\begin{align*}
+f_x(x,y)
+&=2xe^y-y^2\sin(xy)+\frac{1}{x+1}\\
+f_y(x,y)
+&=x^2e^y+\cos(xy)-xy\sin(xy)
+\end{align*}
+
+Portanto
+\[
+\nabla f(x,y)=
+\left(
+2xe^y-y^2\sin(xy)+\frac{1}{x+1},
+x^2e^y+\cos(xy)-xy\sin(xy)
+\right)
+\]
+
+No ponto $P=(0,0)$
+\[
+\nabla f(0,0)=(1,1)
+\]
+
+No ponto $Q=(1,0)$
+\[
+\nabla f(1,0)=(3,2)
+\]
+
+Para calcular a derivada direcional, inicialmente determinamos o vetor unitário
+na direção de $\vec{v}$
+\begin{align*}
+\|\vec{v}\|
+&=\sqrt{8^2+(-6)^2}\\
+&=10
+\end{align*}
+
+Assim
+\[
+\vec{u}=\left(\frac{4}{5},-\frac{3}{5}\right)
+\]
+
+A derivada direcional no ponto $P$ é
+\begin{align*}
+D_{\vec{u}}f(0,0)
+&=\nabla f(0,0)\cdot\vec{u}\\
+&=(1,1)\cdot\left(\frac{4}{5},-\frac{3}{5}\right)\\
+&=\frac{4}{5}-\frac{3}{5}\\
+&=\frac{1}{5}
+\end{align*}
+\end{answer}
+
+% 02
+%------------------------------------------------------------------------------%
+\exercise{50\%}
+Considere a função
+\(
+  h(x, y) = \sqrt{x^2+y^2+1} + e^{x-y} + xy^2
+\)
+
+\exerciseItem{20\%}
+Determine o gradiente de $h$ no ponto $P=(1, 0)$.
+
+\exerciseItem{30\%}
+Determine a aproximação linear de $h$ nas proximidades de $P=(1, 0)$ e
+utilize-a para estimar o valor de $h(1,04; -0,03)$.
+
+\begin{answer}
+As derivadas parciais de $h$ são
+\begin{align*}
+h_x(x,y)
+&=\frac{x}{\sqrt{x^2+y^2+1}}+e^{x-y}+y^2\\
+h_y(x,y)
+&=\frac{y}{\sqrt{x^2+y^2+1}}-e^{x-y}+2xy
+\end{align*}
+
+No ponto $P=(1,0)$
+\begin{align*}
+h(1,0)&=\sqrt{2}+e\\
+h_x(1,0)&=\frac{1}{\sqrt{2}}+e\\
+h_y(1,0)&=-e
+\end{align*}
+
+Logo
+\[
+\nabla h(1,0)=
+\left(\frac{1}{\sqrt{2}}+e,-e\right)
+\]
+
+A aproximação linear de $h$ em torno de $P=(1,0)$ é
+\[
+L(x,y)=h(1,0)+h_x(1,0)(x-1)+h_y(1,0)y
+\]
+
+Substituindo os valores
+\[
+L(x,y)=\sqrt{2}+e+
+\left(\frac{1}{\sqrt{2}}+e\right)(x-1)-ey
+\]
+
+Utilizando $\sqrt{2}\approx1,41$ e $e\approx2,72$
+\[
+L(x,y)\approx4,13+3,43(x-1)-2,72y
+\]
+
+Assim
+\begin{align*}
+h(1,04;-0,03)
+&\approx L(1,04;-0,03)\\
+&=4,13+3,43(0,04)-2,72(-0,03)\\
+&=4,348
+\end{align*}
+\end{answer}
+
+%------------------------------------------------------------------------------%
+\end{document}

@@ -1,0 +1,482 @@
+%------------------------------------------------------------------------------%
+\documentclass[a4paper,12pt,fleqn]{article}
+
+\usepackage{calculo_varias_variaveis-1}
+
+\ShowAnswers
+
+%------------------------------------------------------------------------------%
+\begin{document}
+
+\makeHeader{CFVVI}{Prova 4 -- S}{2026-2}
+
+\bigskip
+\textbf{Atenção}: a aplicação das regras do produto ou do quociente em casos
+nos quais um dos termos é constante \textbf{será considerada incorreta},
+por evidenciar compreensão inadequada das regras de derivação.
+
+% 01
+%------------------------------------------------------------------------------%
+\exercise{50}
+Considere a função
+\(
+  f(x, y) = x^4 + y^4 - 4xy
+\)
+
+\exerciseItem{10} Calcule o gradiente de $f$
+
+\exerciseItem{10} Calcule a hessiana de $f$
+
+\exerciseItem{15} Encontre todos os pontos críticos de $f$
+
+\exerciseItem{15} Classifique os pontos críticos de $f$
+
+\begin{answer}
+  \textbf{a)} Gradiente de $f$
+
+  Derivadas parciais
+  \begin{align*}
+    f_x(x,y)
+    &=4x^3-4y\\
+    f_y(x,y)
+    &=4y^3-4x
+  \end{align*}
+
+  Portanto
+  \[
+    \nabla f(x,y)
+    =\vetor{4x^3-4y}{4y^3-4x}
+  \]
+
+  \bigskip
+  \textbf{b)} Hessiana de $f$
+
+  Derivadas segundas
+  \begin{align*}
+    f_{xx}(x,y)&=12x^2\\
+    f_{yy}(x,y)&=12y^2\\
+    f_{xy}(x,y)&=-4
+  \end{align*}
+
+  Logo
+  \[
+    H(x,y)=
+    \begin{bmatrix}
+      12x^2 & -4\\
+      -4 & 12y^2
+    \end{bmatrix}
+  \]
+
+  \bigskip
+  \textbf{c)} Pontos críticos de $f$
+
+  Os pontos críticos são determinados pelo sistema
+  \begin{align*}
+    f_x(x,y)&=0\\
+    f_y(x,y)&=0
+  \end{align*}
+
+  Substituindo as derivadas parciais
+  \begin{align*}
+    4x^3-4y&=0\\
+    4y^3-4x&=0
+  \end{align*}
+
+  Simplificando
+  \begin{align*}
+    y&=x^3\\
+    x&=y^3
+  \end{align*}
+
+  Substituindo a primeira equação na segunda
+  \begin{align*}
+    x                      & =(x^3)^3 \\
+    x                      & =x^9     \\
+    x^9-x                  & =0       \\
+    x(x^8-1)               & =0       \\
+    x(x^4-1)(x^4+1)        & =0       \\
+    x(x^2-1)(x^2+1)(x^4+1) & =0
+  \end{align*}
+
+  Substituindo a primeira equação na segunda
+  \begin{align*}
+    x        & =(x^3)^3 \\
+    x        & =x^9     \\
+    x^9-x    & =0       \\
+    x(x^8-1) & =0
+  \end{align*}
+  Temos $x=0$ ou
+  \begin{align*}
+    x^8-1 & =0 \\
+    x^8 & = 1 \\
+    x & = 1 \text{ ou } x = -1
+  \end{align*}
+
+  Como estamos trabalhando com números reais
+  \[
+    x=0
+    \qquad\text{ou}\qquad
+    x=1
+    \qquad\text{ou}\qquad
+    x=-1
+  \]
+
+  Utilizando $y=x^3$, obtemos
+  \[
+    y=0
+    \qquad\text{ou}\qquad
+    y=1
+    \qquad\text{ou}\qquad
+    y=-1
+  \]
+
+  Portanto, os pontos críticos são
+  \[
+    P_1=(0,0)
+    \qquad
+    P_2=(1,1)
+    \qquad
+    P_3=(-1,-1)
+  \]
+
+  \bigskip
+  \textbf{d)} Classificação dos pontos críticos
+
+  O discriminante da hessiana é
+  \begin{align*}
+    D(x,y)
+    &=f_{xx}(x,y)f_{yy}(x,y)-\left(f_{xy}(x,y)\right)^2\\
+    &=(12x^2)(12y^2)-(-4)^2\\
+    &=144x^2y^2-16
+  \end{align*}
+
+  No ponto $P_1=(0,0)$
+  \begin{align*}
+    D(0,0)&=144(0)^2(0)^2-16\\
+    &=-16<0
+  \end{align*}
+
+  Portanto, $P_1$ é um ponto de sela.
+
+  \medskip
+  No ponto $P_2=(1,1)$
+  \begin{align*}
+    D(1,1)&=144(1)^2(1)^2-16\\
+    &=128>0
+  \end{align*}
+  Além disso
+  \[
+    f_{xx}(1,1)=12>0
+  \]
+
+  Portanto, $P_2$ é um mínimo local.
+
+  \medskip
+  No ponto $P_3=(-1,-1)$
+  \begin{align*}
+    D(-1,-1)&=144(-1)^2(-1)^2-16\\
+    &=128>0
+  \end{align*}
+  Além disso
+  \[
+    f_{xx}(-1,-1)=12>0
+  \]
+
+  Portanto, $P_3$ é um mínimo local.
+
+\end{answer}
+
+% 02
+%------------------------------------------------------------------------------%
+\exercise{50}
+Determine os valores máximo e mínimo absolutos da função
+\[
+  h(x, y) = x^2 + 2xy + 3y^2 - 4x - 8y
+\]
+na região compacta
+\(
+  R=\left\{(x, y)\in\R^2\st
+  0\leq x\leq 2,\ 0\leq y\leq 2\right\}
+\)
+e apresente os pontos em que esses valores são atingidos.
+A existência ou inexistência de cada ponto candidato
+deve ser justificada.
+
+\begin{answer}
+
+  A região $R$ é um retângulo fechado e limitado.
+  Como a função $h$ é contínua em $R$, ela possui máximo e mínimo absolutos
+  nessa região.
+
+  Para determinar esses extremos, investigamos os pontos críticos no interior
+  da região e os extremos da função em sua fronteira.
+
+  \bigskip
+  \textbf{1. Pontos críticos no interior da região}
+
+  Calculando as derivadas parciais
+  \begin{align*}
+    h_x(x,y)&=2x+2y-4\\
+    h_y(x,y)&=2x+6y-8
+  \end{align*}
+
+  Os pontos críticos satisfazem
+  \begin{align*}
+    2x+2y-4&=0\\
+    2x+6y-8&=0
+  \end{align*}
+
+  Simplificando o sistema
+  \begin{align*}
+    x+y&=2\\
+    x+3y&=4
+  \end{align*}
+
+  Subtraindo a primeira equação da segunda
+  \begin{align*}
+    2y&=2\\
+    y&=1
+  \end{align*}
+
+  Substituindo na primeira equação
+  \[
+    x=1
+  \]
+
+  Portanto, o único ponto crítico é
+  \[
+    P_1=(1,1)
+  \]
+
+  Como $0<1<2$ e $0<1<2$, esse ponto pertence ao interior de $R$.
+
+  Calculando o valor da função
+  \begin{align*}
+    h(1,1)
+    &=1^2+2(1)(1)+3(1)^2-4(1)-8(1)\\
+    &=1+2+3-4-8\\
+    &=-6
+  \end{align*}
+
+  \bigskip
+  \textbf{2. Análise da fronteira}
+
+  A fronteira da região é formada por quatro segmentos de reta.
+
+  \medskip
+  \textbf{Segmento 1:} $x=0$ e $0\leq y\leq 2$
+
+  Substituindo $x=0$ na função
+  \begin{align*}
+    p(y)
+    &=h(0,y)\\
+    &=3y^2-8y
+  \end{align*}
+
+  Derivando em relação a $y$
+  \[
+    p'(y)=6y-8
+  \]
+
+  Igualando a derivada a zero
+  \begin{align*}
+    6y-8&=0\\
+    y&=\frac{4}{3}
+  \end{align*}
+
+  Como
+  \[
+    0<\frac{4}{3}<2
+  \]
+  o ponto pertence ao segmento considerado.
+
+  Os candidatos são
+  \[
+    P_2=(0,0)
+    \qquad
+    P_3=(0,2)
+    \qquad
+    P_4=\left(0,\frac{4}{3}\right)
+  \]
+
+  Avaliando a função
+  \begin{align*}
+    h(0,0)&=0\\
+    h(0,2)&=3(2)^2-8(2)=-4\\
+    h\left(0,\frac{4}{3}\right)
+    &=3\left(\frac{4}{3}\right)^2
+      -8\left(\frac{4}{3}\right)\\
+    &=\frac{16}{3}-\frac{32}{3}\\
+    &=-\frac{16}{3}
+  \end{align*}
+
+  \medskip
+  \textbf{Segmento 2:} $x=2$ e $0\leq y\leq 2$
+
+  Substituindo $x=2$ na função
+  \begin{align*}
+    q(y)
+    &=h(2,y)\\
+    &=4+4y+3y^2-8-8y\\
+    &=3y^2-4y-4
+  \end{align*}
+
+  Derivando em relação a $y$
+  \[
+    q'(y)=6y-4
+  \]
+
+  Igualando a derivada a zero
+  \begin{align*}
+    6y-4&=0\\
+    y&=\frac{2}{3}
+  \end{align*}
+
+  Como
+  \[
+    0<\frac{2}{3}<2
+  \]
+  o ponto pertence ao segmento considerado.
+
+  Os candidatos são
+  \[
+    P_5=(2,0)
+    \qquad
+    P_6=(2,2)
+    \qquad
+    P_7=\left(2,\frac{2}{3}\right)
+  \]
+
+  Avaliando a função
+  \begin{align*}
+    h(2,0)&=4-8=-4\\
+    h(2,2)&=4+8+12-8-16=0\\
+    h\left(2,\frac{2}{3}\right)
+    &=3\left(\frac{2}{3}\right)^2
+      -4\left(\frac{2}{3}\right)-4\\
+    &=\frac{4}{3}-\frac{8}{3}-4\\
+    &=-\frac{16}{3}
+  \end{align*}
+
+  \medskip
+  \textbf{Segmento 3:} $y=0$ e $0\leq x\leq 2$
+
+  Substituindo $y=0$ na função
+  \begin{align*}
+    r(x)
+    &=h(x,0)\\
+    &=x^2-4x
+  \end{align*}
+
+  Derivando em relação a $x$
+  \[
+    r'(x)=2x-4
+  \]
+
+  Igualando a derivada a zero
+  \begin{align*}
+    2x-4&=0\\
+    x&=2
+  \end{align*}
+
+  Esse ponto é uma extremidade do intervalo e já foi considerado
+  no vértice $(2,0)$.
+
+  Os candidatos são os vértices
+  \[
+    P_2=(0,0)
+    \qquad
+    P_5=(2,0)
+  \]
+
+  Avaliando a função
+  \begin{align*}
+    h(0,0)&=0\\
+    h(2,0)&=4-8=-4
+  \end{align*}
+
+  \medskip
+  \textbf{Segmento 4:} $y=2$ e $0\leq x\leq 2$
+
+  Substituindo $y=2$ na função
+  \begin{align*}
+    s(x)
+    &=h(x,2)\\
+    &=x^2+4x+12-4x-16\\
+    &=x^2-4
+  \end{align*}
+
+  Derivando em relação a $x$
+  \[
+    s'(x)=2x
+  \]
+
+  Igualando a derivada a zero
+  \begin{align*}
+    2x&=0\\
+    x&=0
+  \end{align*}
+
+  Esse ponto é uma extremidade do intervalo e já foi considerado
+  no vértice $(0,2)$.
+
+  Os candidatos são os vértices
+  \[
+    P_3=(0,2)
+    \qquad
+    P_6=(2,2)
+  \]
+
+  Avaliando a função
+  \begin{align*}
+    h(0,2)&=12-16=-4\\
+    h(2,2)&=0
+  \end{align*}
+
+  \bigskip
+  \textbf{3. Comparação dos valores encontrados}
+
+  Reunindo todos os candidatos e seus respectivos valores
+  \[
+  \begin{array}{c|c}
+    \text{Ponto} & h(x,y)\\ \hline
+    (1,1) & -6\\
+    (0,0) & 0\\
+    (0,2) & -4\\
+    \left(0,\frac{4}{3}\right) & -\frac{16}{3}\\
+    (2,0) & -4\\
+    (2,2) & 0\\
+    \left(2,\frac{2}{3}\right) & -\frac{16}{3}
+  \end{array}
+  \]
+
+  Comparando os valores
+  \[
+    -6<-\frac{16}{3}<-4<0
+  \]
+
+  Portanto, o mínimo absoluto é
+  \[
+    h_{\min}=-6
+  \]
+  atingido no ponto
+  \[
+    (1,1)
+  \]
+
+  O máximo absoluto é
+  \[
+    h_{\max}=0
+  \]
+  atingido nos pontos
+  \[
+    (0,0)
+    \qquad\text{e}\qquad
+    (2,2)
+  \]
+
+\end{answer}
+
+%------------------------------------------------------------------------------%
+\end{document}
+%------------------------------------------------------------------------------%
