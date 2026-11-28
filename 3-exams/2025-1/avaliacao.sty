@@ -42,14 +42,15 @@
 
 \newcommand{\messages}
 {
-\begin{enumerate}[itemsep=-2pt,parsep=0pt]
+\vspace{-7pt}
+\begin{enumerate}[topsep=-3pt,itemsep=-5pt,parsep=0pt]
     \item Não é permitido o uso de celulares, calculadoras ou dispositivos eletrônicos!
     \item A avaliação é individual e não é permitida consulta!
-    \item Respeite as margens do papel!
-    \item Não utilize caneta vermelha ou corretivo!
+    \item Respeite as margens do papel e não utilize caneta vermelha ou corretivo!
     \item Todas as respostas devem ser devidamente justificadas!
-    \item Não pule passagens e use a notação matemática correta!
+    \item Não pule passagens, escreva ao menos uma, e use a notação matemática correta!
     \item O resultado final correto não significa nada se o procedimento estiver errado!
+    \item Apenas os métodos apresentados em aula são considerados válidos para as justificativas!
 \end{enumerate}
 }
 
@@ -80,13 +81,12 @@
   \vspace{\baselineskip}%
   \noindent%
   \stepcounter{ExerciseNumber}%
-  \null\hspace{-5mm}\makebox[5mm][r]{\textbf{{\theExerciseNumber}}} \makebox[7mm][r]{{\small [{#1}]}}
+  \textbf{\theExerciseNumber}~{\small [{#1}]}
 }
 
 \newcommand{\exerciseItem}[1]{\par%
   \stepcounter{ExerciseItemNumber}%
-  \makebox[5mm][r]{\textbf{{\alph{ExerciseItemNumber}}} \makebox[5mm][r]{{\small [{#1}]}}}%
-  \hspace{1mm}
+  ~\textbf{\alph{ExerciseItemNumber}}~\hspace{1.4em}\makebox[1.4em][r]{{\small [{#1}]}}
 }
 
 \abovedisplayskip=-50pt
@@ -100,6 +100,7 @@
 \excludecomment{answer}
 
 \newenvironment{questiononly}{\begingroup}{\endgroup}
+\excludecomment{answeronly}
 \newcommand{\clearpagequestiononly}{\clearpage}
 
 \newcommand{\ShowAnswers}{
@@ -116,9 +117,15 @@
     \endgroup
     \clearpage
   }
+  % Redefine questiononly
   \let\questiononly\@undefined
   \let\endquestiononly\@undefined
   \excludecomment{questiononly}
+  % Redefine answeronly
+  \let\answeronly\@undefined
+  \let\answeronly\@undefined
+  \newenvironment{answeronly}{\begingroup}{\endgroup}
+  % Redefine clearpagequestiononly
   \renewcommand{\clearpagequestiononly}{}
 }
 
