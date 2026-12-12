@@ -1,0 +1,281 @@
+%------------------------------------------------------------------------------%
+\documentclass[a4paper,12pt,fleqn]{article}
+
+\usepackage{calculo_varias_variaveis-1}
+
+\ShowAnswers
+
+%------------------------------------------------------------------------------%
+\begin{document}
+
+\makeHeader{CFVVI}{Prova 5 -- A}{2026-2}
+
+\bigskip
+\textbf{Atenção}: a aplicação das regras do produto ou do quociente em casos
+nos quais um dos termos é constante \textbf{será considerada incorreta},
+por evidenciar compreensão inadequada das regras de derivação.
+
+% 01
+%------------------------------------------------------------------------------%
+\exercise{25}
+Converta a equação em coordenadas polares
+\(
+  r = \frac{6}{1+\cos\theta}
+\)
+para coordenadas cartesianas e identifique a curva obtida
+
+\begin{answer}
+\begin{multicols}{2}
+\raggedcolumns
+\begin{align*}
+  r & = \frac{6}{1+\cos\theta} \\
+  r(1+\cos\theta) & = 6 \\
+  r + r\cos\theta & = 6 \\
+  r & = 6 - r\cos\theta \\
+  r^2 & = \left(6 - r\cos\theta\right)^2
+\end{align*}
+Usando
+\begin{gather*}
+  r^2 = x^2 + y^2 \\
+  x = r\cos\theta
+\end{gather*}
+temos
+\begin{align*}
+  r^2       & = (6 - r\cos\theta)^2  \\
+  x^2 + y^2 & = (6-x)^2              \\
+  x^2 + y^2 & = 36 -2\times 6x + x^2 \\
+  y^2       & = 36 -12x              \\
+  12x       & = 36 - y^2
+\end{align*}
+Isolando o $x$ temos
+\[
+  x = 3 - \frac{y^2}{12}
+\]
+Esta equação representa uma parábola com
+concavidade voltada para a esquerda
+\end{multicols}
+\end{answer}
+
+% 02
+%------------------------------------------------------------------------------%
+\exercise{25}
+Determine
+forma polar,
+módulo,
+argumento,
+parte real e imaginária
+de \(z^6\) para
+\[
+  z = \frac{(2+2i)(1-i)}{1+i}
+\]
+\textit{Não é necessário exibir a representação decimal dos valores,
+mas é necessário apresentar a expressão mais simples}
+
+\begin{answer}
+\begin{multicols}{2}
+\raggedcolumns
+Simplificando $z$
+\begin{align*}
+  z & = \frac{(2+2i)(1-i)}{1+i}          \\[2mm]
+    & = \frac{2-2i+2i-2i^2}{1+i}         \\[2mm]
+    & = \frac{2-2i+2i+2}{1+i}            \\[2mm]
+    & = \frac{4}{1+i}                    \\[2mm]
+    & = \frac{4}{1+i} \, \frac{1-i}{1-i} \\[2mm]
+    & = \frac{4-4i}{1^2 + 1^2}           \\[2mm]
+    & = \frac{4-4i}{2}                   \\[2mm]
+    & = 2-2i
+\end{align*}
+
+Transformando $z$ para a representação polar
+\begin{align*}
+  z
+  & = \rho\left(\cos(\phi) + i\sin(\phi)\right)\\[2mm]
+  \rho
+  & = \abs{z} = \sqrt{2^2 + 2^2} = \sqrt{8} = 2\sqrt{2}
+  \\[2mm]
+  \cos(\phi)
+  & = \frac{\Re(z)}{\rho}
+    = \frac{2}{2\sqrt{2}}
+    = \frac{1}{\sqrt{2}}
+  \\[2mm]
+  \sin(\phi)
+  & = \frac{\Im(z)}{\rho}
+    = \frac{-2}{2\sqrt{2}}
+    = \frac{-1}{\sqrt{2}}
+  \\[2mm]
+  \phi & = -\frac{\pi}{4}
+\end{align*}
+Pela primeira fórmula de De Moivre,\\
+o módulo de $z^6$ é
+\[
+  \abs{z^6}
+  = \abs{z}^6
+  = \rho^6
+  = \left(\sqrt{8}\right)^6
+  = 8^{\sfrac{6}{2}}
+  = 8^3
+  = 512
+\]
+o argumento é
+\[
+  \arg\left(z^6\right)
+  = 6 \arg(z)
+  = 6 \phi
+  = 6 \frac{-\pi}{4}
+  = \frac{-3\pi}{2}
+\]
+Forma polar de $z^6$
+\begin{align*}
+  z^6
+  & = \rho^6 \Big(\cos(6\phi) + i \sin(6\phi)\Big) \\[2mm]
+  & = 8^3\left(\cos\left(\frac{-3\pi}{2}\right) + i \sin\left(\frac{-3\pi}{2}\right)\right) \\[2mm]
+  & = 8^3\left(\cos\left(\frac{\pi}{2}\right) + i \sin\left(\frac{\pi}{2}\right)\right)
+\end{align*}
+Partes real e imaginárias de $z^6$
+\begin{align*}
+  \Re\left(z^6\right) & = 8^3\cos\left(\frac{\pi}{2}\right) = 0   \\[2mm]
+  \Im\left(z^6\right) & = 8^3\sin\left(\frac{\pi}{2}\right) = 8^3
+\end{align*}
+\end{multicols}
+\end{answer}
+
+% 03
+%------------------------------------------------------------------------------%
+\exercise{50}
+Determine os valores máximo e mínimo de
+\(
+  x^2 - y^2,
+\)
+sujeito à restrição
+\(
+  x^2 + 4y^2 = 16
+\)
+
+\begin{answer}
+\begin{multicols}{2}
+\raggedcolumns
+Função objetivo:
+\(
+  f(x, y) = x^2 - y^2
+\)
+
+Restrição:
+\(
+  g(x, y) = x^2 + 4y^2 - 16
+\)
+
+Pelo método dos multiplicadores de Lagrange,\\
+devemos resolver o sistema
+\[
+  \begin{cases}
+    \nabla f = \lambda \nabla g \\
+    g(x, y) = 0
+  \end{cases}
+\]
+Calculando os gradientes
+\[
+  \nabla f = \vetor{2x}{-2y}
+\]
+\[
+  \nabla g = \vetor{2x}{8y}
+\]
+Temos
+\[
+\begin{cases}
+  2x = \lambda 2x \\
+  -2y = \lambda 8y \\
+  x^2 + 4y^2 - 16 = 0
+\end{cases}
+\]
+Rearranjando
+\[
+\begin{cases}
+  x(1 -  \lambda) = 0 \\
+  y(1 + 4\lambda) = 0 \\
+  x^2 + 4y^2 = 16
+\end{cases}
+\]
+Da primeira equação
+\[
+  x(1 - \lambda) = 0
+\]
+concluímos que
+\[
+  x = 0
+  \quad \text{ou}\quad
+  \lambda = 1
+\]
+\textbf{Caso 1}: \(x=0\)
+
+Usando $x=0$ na terceira equação
+\begin{align*}
+  x^2 + 4y^2 & = 16                           \\
+  4y^2       & = 16                           \\
+  y^2        & = 4
+\end{align*}
+concluímos que
+\[
+  y = 2 \quad\text{ou}\quad y = -2
+\]
+Como $y\neq 0$, da segunda equação, temos
+\begin{align*}
+  y(1 + 4\lambda) & = 0            \\
+  1 + 4\lambda    & = 0            \\
+  4\lambda        & = -1           \\
+  \lambda         & = \frac{-1}{4}
+\end{align*}
+Obtemos os pontos:
+\[
+  P_1 = (0, -2)
+  \quad\text{e}\quad
+  P_2 = (0, 2)
+\]
+
+\textbf{Caso 2}: \(\lambda = 1\)
+
+Da segunda equação temos
+\begin{align*}
+  y(1 + 4\lambda) & = 0 \\
+  y(1 + 4)        & = 0 \\
+  5 y             & = 0 \\
+  y               & = 0
+\end{align*}
+Substituindo na terceira
+\begin{align*}
+  x^2 + 4y^2  & = 16                  \\
+  x^2         & = 16                  \\
+  x = 4 \quad & \text{ou}\quad x = -4
+\end{align*}
+Obtemos os pontos:
+\[
+  P_3 = (-4, 0)
+  \quad\text{e}\quad
+  P_4 = (4, 0)
+\]
+
+Como a região é fechada e limitada, sabemos que existe um máximo e um
+mínimo globais. Para identificá-los avaliamos a função nos pontos
+candidatos
+\begin{gather*}
+  f( 4, 0) = 4^2 - 0^2 = 16     \\
+  f(-4, 0) = (-4)^2 - 0^2  = 16 \\
+  f(0,  2) = 0^2 - 2^2 = -4     \\
+  f(0, -2) = 0^2 - (-2)^2 = -4
+\end{gather*}
+Portanto, o valor máximo é
+\(f_{\text{max}} = 16\)
+e é atingido em
+\(( 4, 0)\) e
+\((-4, 0)\)
+
+O valor mínimo é
+\(f_{\text{min}} = -4\)
+e é atingido em
+\((0,  2)\) e
+\((0, -2)\)
+\end{multicols}
+\end{answer}
+
+%------------------------------------------------------------------------------%
+\end{document}
+%------------------------------------------------------------------------------%

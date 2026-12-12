@@ -30,54 +30,55 @@ Determine o gradiente de $f$ nos pontos $P=(0, 0)$ e $Q=(1, 0)$.
 Calcule a derivada direcional de $f$ em $P=(0, 0)$, na direção do vetor $\vec{v}=(8, -6)$.
 
 \begin{answer}
-As derivadas parciais de $f$ são
-\begin{align*}
-f_x(x,y)
-&=2xe^y-y^2\sin(xy)+\frac{1}{x+1}\\
-f_y(x,y)
-&=x^2e^y+\cos(xy)-xy\sin(xy)
-\end{align*}
+  \textbf{a)}
 
-Portanto
-\[
-\nabla f(x,y)=
-\left(
-2xe^y-y^2\sin(xy)+\frac{1}{x+1},
-x^2e^y+\cos(xy)-xy\sin(xy)
-\right)
-\]
+  Derivadas parciais de $f$
+  \begin{align*}
+    f_x(x, y) & = 2xe^y-y^2\sin(xy)+\frac{1}{x+1} \\
+    f_y(x, y) & = x^2e^y+\cos(xy)-xy\sin(xy)
+  \end{align*}
+  Gradiente
+  \[
+    \nabla f(x,y) =
+    \left(
+    2xe^y-y^2\sin(xy)+\frac{1}{x+1}, \quad
+    x^2e^y+\cos(xy)-xy\sin(xy)
+    \right)
+  \]
 
-No ponto $P=(0,0)$
-\[
-\nabla f(0,0)=(1,1)
-\]
+  No ponto $P=(0,0)$
+  \[
+  \nabla f(0, 0)
+  = (1, 1)
+  \]
 
-No ponto $Q=(1,0)$
-\[
-\nabla f(1,0)=(3,2)
-\]
+  No ponto $Q=(1,0)$
+  \[
+    \nabla f(1, 0)
+    = (3, 2)
+  \]
 
-Para calcular a derivada direcional, inicialmente determinamos o vetor unitário
-na direção de $\vec{v}$
-\begin{align*}
-\|\vec{v}\|
-&=\sqrt{8^2+(-6)^2}\\
-&=10
-\end{align*}
+  \textbf{b)}
 
-Assim
-\[
-\vec{u}=\left(\frac{4}{5},-\frac{3}{5}\right)
-\]
-
-A derivada direcional no ponto $P$ é
-\begin{align*}
-D_{\vec{u}}f(0,0)
-&=\nabla f(0,0)\cdot\vec{u}\\
-&=(1,1)\cdot\left(\frac{4}{5},-\frac{3}{5}\right)\\
-&=\frac{4}{5}-\frac{3}{5}\\
-&=\frac{1}{5}
-\end{align*}
+  Vetor unitário na direção de $\vec{v}$
+  \[
+    \norm{\vec{v}}
+    = \sqrt{8^2+(-6)^2}
+    = 10
+  \]
+  \[
+    \vec{u}
+    = \frac{\vec{v}]}{\norm{\vec{v}}}
+    = \left(\frac{4}{5},-\frac{3}{5}\right)
+  \]
+  Derivada direcional
+  \begin{align*}
+    D_{\vec{u}}f(0, 0)
+    = \nabla f(0,0)\cdot\vec{u}
+    = (1, 1) \cdot\left(\frac{4}{5},-\frac{3}{5}\right)
+    = \frac{4}{5} - \frac{3}{5}
+    = \frac{1}{5}
+  \end{align*}
 \end{answer}
 
 % 02
