@@ -1,0 +1,422 @@
+%------------------------------------------------------------------------------%
+\documentclass[a4paper,12pt,fleqn]{article}
+
+\usepackage{calculo_varias_variaveis-1}
+
+\ShowAnswers
+
+%------------------------------------------------------------------------------%
+\begin{document}
+
+\makeHeader{CFVVI}{Exame Especial}{2026-2}
+
+\bigskip
+\textbf{Atenção}: a aplicação das regras do produto ou do quociente em casos
+nos quais um dos termos é constante \textbf{será considerada incorreta},
+por evidenciar compreensão inadequada das regras de derivação.
+
+% 01
+%------------------------------------------------------------------------------%
+\exercise{30}
+Utilize a linearização da função
+\(
+  f(x, y) = e^{x^2 - y^2} \cos(xy)
+\)
+no ponto \(\left(\sqrt{\pi}, \sqrt{\pi}\right)\),
+para obter uma estimativa para \(f(2, 1)\)
+
+\begin{answer}
+  Calculando as derivadas parciais
+  \begin{align*}
+    \D{f}{x} & = \hpm e^{x^2 - y^2} \big(2x \cos(xy) - y \sin(xy)\big) \\
+    \D{f}{y} & =    - e^{x^2 - y^2} \big(2y \cos(xy) + x \sin(xy)\big)
+  \end{align*}
+  Avaliando as derivadas parciais no ponto \(\left(\sqrt{\pi}, \sqrt{\pi}\right)\)
+  \begin{align*}
+    \D{f}{x}\left(\sqrt{\pi}, \sqrt{\pi}\right)
+      & = e^{\sqrt{\pi}^2 - \sqrt{\pi}^2}
+          \Big(2\sqrt{\pi} \cos\left(\sqrt{\pi}\sqrt{\pi}\right)
+              - \sqrt{\pi} \sin\left(\sqrt{\pi}\sqrt{\pi}\right)\Big) \\
+      & = e^{0}
+          \Big(2\sqrt{\pi} \cos\left(\pi\right)
+              - \sqrt{\pi} \sin\left(\pi\right)\Big) \\
+      & = 2\sqrt{\pi} (-1) - \sqrt{\pi} 0 \\
+      & = -2\sqrt{\pi} \\
+    \D{f}{y}\left(\sqrt{\pi}, \sqrt{\pi}\right)
+      & = - e^{\sqrt{\pi}^2 - \sqrt{\pi}^2}
+          \Big(2\sqrt{\pi} \cos(\sqrt{\pi}\sqrt{\pi})
+              + \sqrt{\pi} \sin(\sqrt{\pi}\sqrt{\pi})\Big) \\
+      & = - e^{0} \Big(2\sqrt{\pi} (-1) + \sqrt{\pi} 0\Big) \\
+      & = 2\sqrt{\pi}
+  \end{align*}
+  Avaliando a função no ponto  \(\left(\sqrt{\pi}, \sqrt{\pi}\right)\)
+  \begin{align*}
+    f(\sqrt{\pi}, \sqrt{\pi})
+      & = e^{x^2 - y^2} \cos(xy) \\
+      & = e^{\sqrt{\pi}^2 - \sqrt{\pi}^2} \cos\left(\sqrt{\pi}\sqrt{\pi}\right) \\
+      & = e^{0} \cos\left(\pi\right) \\
+      & = -1
+  \end{align*}
+  Escrevendo a aproximação linear centrada no ponto  \(\left(\sqrt{\pi}, \sqrt{\pi}\right)\)
+  \begin{align*}
+    L(x, y)
+      & = f(x_0, y_0) + f_x(x_0, y_0)(x-x_0) + f_y(x_0, y_0)(y-y_0) \\
+      & = f\left(\sqrt{\pi}, \sqrt{\pi}\right)
+        + f_x\left(\sqrt{\pi}, \sqrt{\pi}\right)\left(x-\sqrt{\pi}\right)
+        + f_y\left(\sqrt{\pi}, \sqrt{\pi}\right)\left(y-\sqrt{\pi}\right) \\
+      & = -1
+        - 2\sqrt{\pi}\left(x-\sqrt{\pi}\right)
+        + 2\sqrt{\pi}\left(y-\sqrt{\pi}\right)  \\
+      & = -1 - 2\sqrt{\pi}x + 2\pi + 2\sqrt{\pi}y - 2\pi \\
+      & = 2\sqrt{\pi}(y-x) -1
+  \end{align*}
+  Avaliando a estimativa para \(f(3, 2)\)
+  \[
+    f(2, 1) \approx L(2, 1)
+            = 2\sqrt{\pi}(1-2) -1
+            = -2\sqrt{\pi} -1
+            \approx -4.54490770181
+  \]
+  Comparando com o valor exato
+  \[
+    f(2, 1)
+    = e^3\cos(2)
+    \approx -8.35853265094
+  \]
+  os pontos estão muito longe para que a aproximação linear seja adequada
+\end{answer}
+
+% 02
+%------------------------------------------------------------------------------%
+\exercise{30}
+Considerando a função
+\(
+  f(x, y) = \frac{2}{\sqrt{x^2 + y^2 -4}}
+\)
+\begin{enumerate}[label=\alph*),itemsep=0pt]
+  \item \ [\,7\,] determine o domínio de $f$
+  \item \ [\,7\,] esboce o domínio
+  \item \ [\,8\,] determine todas as curvas de nível de $f$
+  \item \ [\,8\,] determine e esboce a curva de nível que passa pelo ponto \((2, 4)\)
+\end{enumerate}
+\begin{questiononly}
+\begin{multicols}{2}
+  \;\; Domínio
+  \vspace{-0.3\baselineskip}
+  \begin{center}
+    \includegraphics{axis_xy}
+  \end{center}
+  \;\; Curva de nível
+  \vspace{-0.3\baselineskip}
+  \begin{center}
+    \includegraphics{axis_xy}
+  \end{center}
+\end{multicols}
+\end{questiononly}
+\begin{answeronly}
+  \begin{multicols}{2}
+    \;\; Domínio
+    \vspace{-0.3\baselineskip}
+    \begin{center}
+      \includegraphics{T2_B_dominio}
+    \end{center}
+    \;\; Curva de nível
+    \vspace{-0.3\baselineskip}
+    \begin{center}
+      \includegraphics{T2_B_curva_nivel}
+    \end{center}
+  \end{multicols}
+\end{answeronly}
+
+\begin{answer}
+\textbf{a)} \quad
+  Não podemos calcular a raiz quadrada de um número negativo e não
+  podemos dividir por zero, portanto, o domínio de $f$ é o conjunto
+  de todos os pontos \((x, y)\in\R^2\) tais que
+  \[
+    x^2 + y^2 - 4 > 0
+  \]
+  Podemos reescrever essa condição como
+  \[
+    x^2 + y^2 > 2^2
+  \]
+  ou seja, os pontos exteriores ao disco centrado em \((0, 0)\) de raio 2.
+  Assim, o domínio é
+  \[
+    D_f = \{(x, y) \in \R^2 \st x^2 + y^2 > 2^2\}
+  \]
+
+\bigskip
+\textbf{c)} \quad
+  Para determinarmos todas as curvas de nível de $f$ precisamos determinar sua
+  imagem. Observamos que dentro do domínio temos
+  \begin{align*}
+    x^2 + y^2 - 4                  & > 0 \\[2mm]
+    \sqrt{x^2 + y^2 - 4}           & > 0 \\[2mm]
+    \frac{\sqrt{x^2 + y^2 - 4}}{2} & > 0 \\[2mm]
+    0 < \frac{2}{\sqrt{x^2 + y^2 - 4}} & < \infty
+  \end{align*}
+  Assim, \(\Im_f = \left\{z\in\R \st z > 0\right\}\).
+  As curvas de nível de $f$ consistem dos pontos que satisfazem
+  \(
+    f(x, y) = c
+  \)
+  para cada \(c\in\Im_f\).
+  \begin{align*}
+    f(x, y)                        & = c                 \\[2mm]
+    \frac{2}{\sqrt{x^2 + y^2 - 4}} & = c                 \\[2mm]
+    \sqrt{x^2 + y^2 - 4}           & = \frac{2}{c}       \\[2mm]
+    x^2 + y^2 - 4                  & = \frac{4}{c^2}     \\[2mm]
+    x^2 + y^2                      & = \frac{4}{c^2} + 4
+  \end{align*}
+  As curvas de nível são circunferências centradas na origem com raio
+  \(
+    r
+    = \sqrt{\frac{4}{c^2}+4}
+    = \frac{2}{c}\sqrt{1+c^2}
+  \)
+
+  \bigskip
+  \textbf{d)} \quad
+  A curva de nível que passa pelo ponto $(2, 4)$ tem o valor
+  \[
+    c
+    = f(2, 4)
+    = \frac{2}{\sqrt{x^2 + y^2 - 4}}\evalat{(2, 4)}{}
+    = \frac{2}{\sqrt{2^2 + 4^2 - 4}}
+    = \frac{2}{\sqrt{4 + 16 - 4}}
+    = \frac{2}{\sqrt{16}}
+    = \frac{2}{4}
+    = \frac{1}{2}
+  \]
+  Correspondendo a uma circunferência de raio
+  \[
+    r
+    = \sqrt{\frac{4}{c^2}+4}\;\evalat{\frac{1}{2}}{}
+    = \sqrt{\frac{4}{\sfrac{1}{4}}+4}
+    = \sqrt{16+4}
+    = \sqrt{20}
+    = \sqrt{4\times 5}
+    = 2\sqrt{5}
+    \approx 4,7321
+  \]
+\end{answer}
+
+% 03
+%------------------------------------------------------------------------------%
+\exercise{40}
+Determine os valores máximo e mínimo de
+\(
+  \sqrt[3]{xy}
+\),
+sujeito à restrição
+\(
+  x^2+2y^2=18
+\)
+
+\begin{answer}
+\begin{multicols}{2}
+  \raggedcolumns
+  Queremos os valores extremos da função
+  \[
+    h(x, y) = \sqrt[3]{xy}
+  \]
+
+  Como a função raiz cúbica é crescente os extremos de $h$ acontecem
+  nos mesmos pontos da função
+  \[
+    f(x, y) = xy
+  \]
+
+  Restrição
+  \[
+    g(x, y) = x^2 + 2y^2 - 18
+  \]
+
+  Pelo método dos multiplicadores de Lagrange,\\
+  devemos resolver o sistema
+  \[
+    \begin{cases}
+      \nabla f = \lambda\nabla g\\
+      g(x, y) = 0
+    \end{cases}
+  \]
+
+  Calculando os gradientes
+  \[
+    \nabla f = \vetor{y}{x}
+  \]
+  \[
+    \nabla g = \vetor{2x}{4y}
+  \]
+
+  Temos
+  \[
+    \begin{cases}
+      y = 2\lambda x \\
+      x = 4\lambda y \\
+      x^2 + 2y^2 = 18
+    \end{cases}
+  \]
+
+  Substituímos a primeira equação na segunda
+  \[
+    x
+    = 4\lambda y
+    = 4\lambda (2\lambda x)
+    = 8\lambda^2 x
+  \]
+
+  \textbf{Caso 1}: $x=0$
+
+  Da primeira equação
+  \[
+    y = 2\lambda\times 0 = 0
+  \]
+
+  Substituindo $x=0$ e $y=0$ na restrição
+  \[
+    x^2 + 2y^2
+    0^2+2(0)^2
+    = 0
+    \neq 18
+  \]
+  Portanto, $x\neq 0$
+
+  \textbf{Caso 2}: $x\neq 0$
+
+  \begin{align*}
+    x          & = 8\lambda^2 x          \\
+    8\lambda^2 & = 1                     \\
+    \lambda^2  & =\frac{1}{8}            \\
+    \lambda    & =\pm\frac{1}{2\sqrt{2}}
+  \end{align*}
+
+  Analisando os dois valores possíveis de $\lambda$
+
+  \textbf{Caso 2.1}: $\lambda=\frac{1}{2\sqrt{2}}$
+
+  Da primeira equação
+  \begin{align*}
+    y&=2\left(\frac{1}{2\sqrt{2}}\right)x\\
+    y&=\frac{x}{\sqrt{2}}
+  \end{align*}
+
+  Substituindo na restrição
+  \begin{align*}
+    x^2+2\left(\frac{x}{\sqrt{2}}\right)^2 & =18   \\
+    x^2+x^2                                & =18   \\
+    2x^2                                   & =18   \\
+    x^2                                    & =9    \\
+    x = 3 \qquad & \text{ ou } \quad x = -3
+  \end{align*}
+  Se $x=3$,
+  \(
+    y = \frac{3}{\sqrt{2}}
+  \)
+
+  se $x=-3$,
+  \(
+    y = \frac{-3}{\sqrt{2}}
+  \)
+
+  Obtemos os pontos
+  \[
+    P_1 = \left(3,\frac{3}{\sqrt{2}}\right)
+    \qquad
+    P_2 = \left(-3,-\frac{3}{\sqrt{2}}\right)
+  \]
+
+  \textbf{Caso 2.2}: $\lambda=-\frac{1}{2\sqrt{2}}$
+
+  Da primeira equação
+  \begin{align*}
+    y & =2\left(-\frac{1}{2\sqrt{2}}\right)x \\
+    y & =-\frac{x}{\sqrt{2}}
+  \end{align*}
+
+  Substituindo na restrição
+  \begin{align*}
+    x^2+2\left(-\frac{x}{\sqrt{2}}\right)^2 & =18   \\
+    x^2+x^2                                 & =18   \\
+    2x^2                                    & =18   \\
+    x^2                                     & =9    \\
+    x                                       & =\pm3
+  \end{align*}
+  Se $x=3$,
+  \(
+    y = \frac{-3}{\sqrt{2}}
+  \)
+
+  se $x=-3$,
+  \(
+    y = \frac{3}{\sqrt{2}}
+  \)
+
+  Obtemos os pontos
+  \[
+    P_3 = \left(3,-\frac{3}{\sqrt{2}}\right)
+    \qquad
+    P_4 = \left(-3,\frac{3}{\sqrt{2}}\right)
+  \]
+
+  Como a região definida pela restrição é fechada e limitada,
+  sabemos que existem máximo e mínimo globais.
+
+  Para identificá-los, avaliamos a função nos pontos candidatos
+  \begin{align*}
+    f\left(3,\frac{3}{\sqrt{2}}\right)
+    &=\frac{9}{\sqrt{2}}\\[2mm]
+    f\left(-3,-\frac{3}{\sqrt{2}}\right)
+    &=\frac{9}{\sqrt{2}}\\[2mm]
+    f\left(3,-\frac{3}{\sqrt{2}}\right)
+    &=-\frac{9}{\sqrt{2}}\\[2mm]
+    f\left(-3,\frac{3}{\sqrt{2}}\right)
+    &=-\frac{9}{\sqrt{2}}
+  \end{align*}
+
+  Portanto, o valor máximo é
+  \[
+    f_{\max}=\frac{9}{\sqrt{2}}
+  \]
+  e é atingido nos pontos
+  \[
+    \left(3,\frac{3}{\sqrt{2}}\right)
+    \quad\text{e}\quad
+    \left(-3,-\frac{3}{\sqrt{2}}\right)
+  \]
+
+  O valor mínimo é
+  \[
+    f_{\min}=-\frac{9}{\sqrt{2}}
+  \]
+  e é atingido nos pontos
+  \[
+    \left(3,-\frac{3}{\sqrt{2}}\right)
+    \quad\text{e}\quad
+    \left(-3,\frac{3}{\sqrt{2}}\right)
+  \]
+
+  Porém, queremos os valores extremos da função $h$ e não da função $f$
+
+  O máximo de $h$ é
+  \[
+    h_{\max}
+    = \sqrt[3]{f_{\max}}
+    = \sqrt[3]{\frac{9}{\sqrt{2}}}
+    = \frac{\sqrt[3]{9}}{\sqrt[6]{2}}
+  \]
+
+  O mínimo de $h$ é
+  \[
+    h_{\min}
+    = \sqrt[3]{f_{\min}}
+    = \sqrt[3]{-\frac{9}{\sqrt{2}}}
+    = -\frac{\sqrt[3]{9}}{\sqrt[6]{2}}
+  \]
+\end{multicols}
+\end{answer}
+
+%------------------------------------------------------------------------------%
+\end{document}
+%------------------------------------------------------------------------------%
